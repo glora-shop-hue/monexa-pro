@@ -123,7 +123,7 @@ input:focus{border-color:var(--gold)}
 
       <div class="grid2" style="margin-top:8px">
         <button class="btn btn-d" style="padding:9px;font-size:12px" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').innerText);msg('Referral link copied')">Copy Link</button>
-        <a href="https://wa.me" target="_blank" class="btn btn-s" style="padding:9px;font-size:12px;text-decoration:none;text-align:center">Share WhatsApp</a>
+       <button type="button" class="btn btn-s" style="padding:9px;font-size:12px" onclick="const u=document.getElementById('ref-link').innerText; if(navigator.share){navigator.share({title:'MONEXA PRO',text:'Join MONEXA PRO Holiday Bonus:',url:u})}else{location.href='whatsapp://send?text='+encodeURIComponent('Join MONEXA PRO: '+u)}">Share WhatsApp</button>
       </div>
     </div>
     <h3>Active Investments</h3>

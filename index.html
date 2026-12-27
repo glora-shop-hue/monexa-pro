@@ -3,45 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MONEXA PRO | Smart Investment</title>
+<title>MONEXA PRO | Holiday Edition</title>
 <style>
-:root{--bg:#090c10;--card:#12171f;--elev:#1a222d;--gold:#f0b90b;--green:#0ecb81;--red:#f6465d;--txt:#f5f7fa;--mut:#848e9c;--brd:#232c38}
+:root{--bg:#0d0709;--card:#180d11;--elev:#241319;--gold:#f5c542;--xmas-red:#d32f2f;--xmas-dark:#8e0000;--green:#0ecb81;--red:#ff4d6d;--txt:#f8f9fa;--mut:#a3959a;--brd:#381c24}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:80px}
-.auth-overlay{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--brd);border-radius:20px;padding:28px 22px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
-.auth-logo{width:54px;height:54px;background:var(--gold);border-radius:14px;display:grid;place-items:center;color:#000;font-weight:900;font-size:26px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(240,185,11,.25)}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#2b0912 0%,var(--bg) 70%);color:var(--txt);padding-bottom:80px;min-height:100vh}
+.xmas-garland{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#d32f2f,#ffd700,#0ecb81,#ffd700,#d32f2f);background-size:200% 100%;animation:garlandMove 4s linear infinite;z-index:100000;box-shadow:0 2px 12px rgba(245,197,66,.5)}
+@keyframes garlandMove{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.snow-dot{position:fixed;top:-10px;background:#fff;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.8);pointer-events:none;z-index:99998;animation:snowDrop linear infinite}
+@keyframes snowDrop{to{transform:translateY(105vh)}}
+.auth-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#300a14 0%,#0b0507 75%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-box{width:100%;max-width:400px;background:var(--card);border:1px solid rgba(245,197,66,.3);border-radius:20px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.8),0 0 30px rgba(211,47,47,.18)}
+.auth-logo{width:56px;height:56px;background:linear-gradient(135deg,var(--xmas-red),var(--xmas-dark));border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:26px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(211,47,47,.4);position:relative}
+.auth-logo::after{content:"❄";position:absolute;top:-8px;right:-8px;font-size:16px;color:#fff;text-shadow:0 0 6px var(--gold)}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);padding:4px;border-radius:10px;margin:18px 0;border:1px solid var(--brd)}
 .auth-tab{background:none;border:none;color:var(--mut);padding:9px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
-.auth-tab.active{background:var(--gold);color:#000}
-.top-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);position:sticky;top:0;z-index:99;border-bottom:1px solid var(--brd)}
+.auth-tab.active{background:linear-gradient(135deg,var(--xmas-red),var(--xmas-dark));color:#fff;border:1px solid rgba(245,197,66,.4)}
+.top-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(24,13,17,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:99;border-bottom:1px solid var(--brd)}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
-.logo-ic{width:26px;height:26px;background:var(--gold);border-radius:7px;display:grid;place-items:center;color:#000;font-weight:900}
-.badge{background:rgba(240,185,11,.15);color:var(--gold);border:1px solid rgba(240,185,11,.4);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
-.logout-btn{background:rgba(246,70,93,.15);color:var(--red);border:1px solid rgba(246,70,93,.3);padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer}
-.ticker{background:#0d1117;padding:7px 14px;font-size:11px;color:var(--mut);border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:7px}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.logo-ic{width:28px;height:28px;background:linear-gradient(135deg,var(--xmas-red),var(--xmas-dark));border:1px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);font-weight:900}
+.badge{background:rgba(245,197,66,.12);color:var(--gold);border:1px solid rgba(245,197,66,.4);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.logout-btn{background:rgba(211,47,47,.2);color:#ff8a80;border:1px solid rgba(211,47,47,.4);padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer}
+.ticker{background:#12080b;padding:7px 14px;font-size:11px;color:var(--mut);border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px var(--gold)}
 .container{max-width:520px;margin:0 auto;padding:14px}
-.hero{background:linear-gradient(145deg,#1b2432,#10151d);border:1px solid var(--brd);border-radius:18px;padding:18px}
+.hero{background:linear-gradient(145deg,#291118,#14090c);border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .bal-lbl{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
 .bal-num{font-size:32px;font-weight:800;margin:6px 0;color:#fff}
 .bal-num span{color:var(--gold);font-size:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;padding-top:12px;border-top:1px solid rgba(245,197,66,.12)}
 .stats small{display:block;font-size:11px;color:var(--mut)}
 .stats strong{font-size:14px;color:var(--green)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:none;padding:12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;width:100%}
-.btn-g{background:var(--gold);color:#000}
+.btn{border:none;padding:12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;width:100%;transition:.2s}
+.btn-g{background:linear-gradient(135deg,var(--xmas-red),var(--xmas-dark));color:#fff;border:1px solid rgba(245,197,66,.45);box-shadow:0 4px 15px rgba(211,47,47,.3)}
 .btn-d{background:var(--elev);color:var(--txt);border:1px solid var(--brd)}
 .btn-s{background:var(--green);color:#000}
 .btn:disabled{opacity:.45}
 .view{display:none}
 .view.active{display:block}
-h3{font-size:15px;margin:18px 0 10px}
+h3{font-size:15px;margin:18px 0 10px;color:var(--gold)}
 .p-card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:15px;margin-bottom:12px;position:relative}
-.p-card.hot{border-color:rgba(240,185,11,.5)}
-.tag{position:absolute;top:12px;right:12px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px}
-.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:10px;border-radius:10px;margin:10px 0;text-align:center}
+.p-card.hot{border-color:rgba(245,197,66,.55);background:linear-gradient(180deg,#211015 0%,var(--card) 100%)}
+.tag{position:absolute;top:12px;right:12px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:10px;border-radius:10px;margin:10px 0;text-align:center;border:1px solid rgba(255,255,255,.03)}
 .p-grid small{display:block;font-size:10px;color:var(--mut)}
 .p-grid strong{font-size:13px}
 .box{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;margin-top:10px}
@@ -53,16 +58,17 @@ input:focus{border-color:var(--gold)}
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--brd);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 10px;z-index:99}
 .nav button{background:none;border:none;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 .nav button.active{color:var(--gold)}
-.toast{position:fixed;top:25px;left:50%;transform:translateX(-50%);background:var(--elev);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:20px;font-size:12px;z-index:10000;display:none;box-shadow:0 5px 15px rgba(0,0,0,.5)}
+.toast{position:fixed;top:25px;left:50%;transform:translateX(-50%);background:var(--elev);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:20px;font-size:12px;z-index:10000;display:none;box-shadow:0 5px 15px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
+<div class="xmas-garland"></div>
 <div id="toast" class="toast"></div>
 <div id="auth-screen" class="auth-overlay">
   <div class="auth-box">
     <div class="auth-logo">M</div>
     <h2 style="text-align:center;margin:0 0 4px;font-size:20px">MONEXA <span style="color:var(--gold)">PRO</span></h2>
-    <p style="text-align:center;margin:0;font-size:12px;color:var(--mut)">Smart Investment & Daily Profit Gateway</p>
+    <p style="text-align:center;margin:0;font-size:12px;color:var(--mut)">Smart Investment & Holiday Bonus Gateway 🎄</p>
     <div class="auth-tabs">
       <button id="tab-login" class="auth-tab active" onclick="switchAuth('login')">Login</button>
       <button id="tab-reg" class="auth-tab" onclick="switchAuth('reg')">Sign Up</button>
@@ -77,12 +83,12 @@ input:focus{border-color:var(--gold)}
     <input type="password" id="auth-pass" placeholder="••••••••">
     <button class="btn btn-g" id="auth-btn" onclick="submitAuth()">Login to Platform</button>
     <div style="text-align:center;margin:14px 0;font-size:11px;color:var(--mut)">OR</div>
-<button type="button" class="btn" id="google-btn" style="background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:10px">
-  <span>G</span> <span>Continue with Google</span>
-</button>
-
+    <button type="button" class="btn" id="google-btn" style="background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:10px">
+      <span>G</span> <span>Continue with Google</span>
+    </button>
   </div>
 </div>
+
 <header class="top-bar">
   <div class="logo"><div class="logo-ic">M</div><span>MONEXA <span style="color:var(--gold)">PRO</span></span></div>
   <div style="display:flex;align-items:center;gap:6px">
@@ -95,7 +101,7 @@ input:focus{border-color:var(--gold)}
 <div class="container">
   <div id="v-home" class="view active">
     <div class="hero">
-      <div class="bal-lbl"><span>Available Balance (<span id="user-display" style="color:#fff">Investor</span>)</span><span>BEP20</span></div>
+      <div class="bal-lbl"><span>Available Balance (<span id="user-display" style="color:#fff">Investor</span>)</span><span style="color:var(--gold)">🎄 BEP20</span></div>
       <div class="bal-num">$<span id="bal">0.00</span> <span>USDT</span></div>
       <div class="stats">
         <div><small>Total Earnings</small><strong id="earned">$0.00</strong></div>
@@ -106,13 +112,12 @@ input:focus{border-color:var(--gold)}
         <button class="btn btn-d" onclick="tab('v-with',2)">Withdraw</button>
       </div>
     </div>
-    <div class="box" style="margin-top:14px;border-color:rgba(240,185,11,.4)">
+    <div class="box" style="margin-top:14px;border-color:rgba(245,197,66,.4)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <strong style="color:var(--gold);font-size:14px">Invite Friends (10% Commission)</strong>
-        <span style="font-size:11px;color:var(--green)">Earn on every deposit</span>
+        <span style="font-size:11px;color:var(--green)">Holiday Bonus</span>
       </div>
-      <div class="w-copy" id="ref-link" style="margin:6px 0">https://glora-shop-hue.github.io/monexa-pro/
-</div>
+      <div class="w-copy" id="ref-link" style="margin:6px 0">https://monexa.io</div>
       <div class="grid2" style="margin-top:8px">
         <button class="btn btn-d" style="padding:9px;font-size:12px" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').innerText);msg('Referral link copied')">Copy Link</button>
         <a href="https://wa.me" target="_blank" class="btn btn-s" style="padding:9px;font-size:12px;text-decoration:none;text-align:center">Share WhatsApp</a>
@@ -163,10 +168,6 @@ input:focus{border-color:var(--gold)}
   </div>
 </div>
 
-<a href="https://t.me" target="_blank" style="position:fixed;bottom:74px;right:16px;background:#24A1DE;color:#fff;padding:10px 15px;border-radius:30px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 4px 15px rgba(36,161,222,.45);z-index:98;display:flex;align-items:center;gap:6px">
-  <span>✈️</span> Support
-</a>
-
 <nav class="nav">
   <button class="active" onclick="tab('v-home',0)"><span>⌂</span>Home</button>
   <button onclick="tab('v-dep',1)"><span>↓</span>Deposit</button>
@@ -174,6 +175,18 @@ input:focus{border-color:var(--gold)}
   <button onclick="tab('v-hist',3)"><span>≡</span>History</button>
 </nav>
 <script>
+for(let i=0; i<22; i++){
+  const s = document.createElement('div');
+  s.className = 'snow-dot';
+  s.style.left = Math.random()*100 + 'vw';
+  const sz = (Math.random()*3 + 2) + 'px';
+  s.style.width = sz; s.style.height = sz;
+  s.style.opacity = Math.random()*0.45 + 0.15;
+  s.style.animationDuration = (Math.random()*7 + 8) + 's';
+  s.style.animationDelay = (Math.random()*5) + 's';
+  document.body.appendChild(s);
+}
+
 let authMode = 'login';
 function checkAuth() {
   const user = JSON.parse(localStorage.getItem('nxUser'));
@@ -339,8 +352,10 @@ setInterval(() => { document.getElementById('feed').innerText = actions[Math.flo
 checkAuth();
 render();
 </script>
+
 <script type="module">
-  const cdn = "https://www." + "gstatic.com/firebasejs/11.0.1/";
+    const cdn = "https://www." + "gstatic.com/firebasejs/11.0.1/";
+
   const { initializeApp } = await import(cdn + "firebase-app.js");
   const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
   const { getFirestore, doc, getDoc, setDoc } = await import(cdn + "firebase-firestore.js");
@@ -370,46 +385,45 @@ render();
   };
 
   onAuthStateChanged(auth, async (user) => {
-  if (user) {
-    currentUid = user.uid;
-    document.getElementById('auth-screen').style.display = 'none';
-    document.getElementById('user-display').innerText = user.displayName || user.email;
-    try {
-      const snap = await getDoc(doc(db, "users", user.uid));
-      if (snap.exists()) {
-        st = snap.data();
-      } else {
-        st = { bal: 0, earned: 0, act: [], tx: [], email: user.email };
-        await setDoc(doc(db, "users", user.uid), st);
+    if (user) {
+      currentUid = user.uid;
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('user-display').innerText = user.displayName || user.email;
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) {
+          st = snap.data();
+        } else {
+          st = { bal: 0, earned: 0, act: [], tx: [], email: user.email };
+          await setDoc(doc(db, "users", user.uid), st);
+        }
+        render();
+      } catch (e) {
+        msg('Cloud Sync Error: ' + e.message);
       }
-      render();
-    } catch (e) {
-      msg('Cloud Sync Error: ' + e.message);
     }
-  }
-});
+  });
 
-const oldSave = save;
-window.save = async () => {
-  oldSave();
-  if (currentUid) {
-    try {
-      await setDoc(doc(db, "users", currentUid), st);
-    } catch (e) {
-      console.error('Save failed:', e);
+  const oldSave = save;
+  window.save = async () => {
+    oldSave();
+    if (currentUid) {
+      try {
+        await setDoc(doc(db, "users", currentUid), st);
+      } catch (e) {
+        console.error('Save failed:', e);
+      }
     }
-  }
-};
+  };
 
-const oldLogout = logout;
-window.logout = async () => {
-  if (auth.currentUser) await signOut(auth);
-  currentUid = null;
-  st = { bal: 0, earned: 0, act: [], tx: [] };
-  oldLogout();
-};
-
-  
+  const oldLogout = logout;
+  window.logout = async () => {
+    if (auth.currentUser) await signOut(auth);
+    currentUid = null;
+    st = { bal: 0, earned: 0, act: [], tx: [] };
+    oldLogout();
+  };
 </script>
 </body>
 </html>
+<!--  -->

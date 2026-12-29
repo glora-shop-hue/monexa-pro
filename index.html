@@ -116,6 +116,28 @@ input:focus{border-color:var(--gold)}
     <button class="btn btn-s" onclick="redeemActivationCode()">Activate Plan Now</button>
   </div>
 </div>
+<!-- لوحة الإدارة السرية لتوليد الأكواد -->
+<div id="admin-gen-modal" class="modal-bg" style="display:none;z-index:9999;">
+  <div class="auth-box" style="border-color:var(--gold);max-width:380px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;color:var(--gold);">🔐 مولد أكواد التفعيل (VOLTA)</h3>
+      <span onclick="document.getElementById('admin-gen-modal').style.display='none'" style="cursor:pointer;font-size:22px;color:var(--mut);">&times;</span>
+    </div>
+    <label>رقم هاتف المستخدم أو بريده (كما هو مسجل):</label>
+    <input type="text" id="adm-user-key" placeholder="مثال: +9639XXXXXXXX" style="margin-bottom:10px;direction:ltr;">
+    
+    <label>اختر الحزمة المطلوبة:</label>
+    <select id="adm-plan-id" style="margin-bottom:14px;"></select>
+    
+    <button class="btn btn-g" onclick="adminCreateCode()" style="width:100%;margin-bottom:12px;">توليد كود التفعيل</button>
+    
+    <div id="adm-result-box" style="display:none;background:var(--bg);padding:12px;border-radius:8px;border:1px dashed var(--gold);text-align:center;">
+      <small style="color:var(--mut);display:block;margin-bottom:4px;">كود التفعيل الخاص بهذا المستخدم والحزمة فقط:</small>
+      <strong id="adm-generated-code" style="font-size:18px;color:var(--green);letter-spacing:1px;display:block;margin-bottom:8px;"></strong>
+      <button class="btn btn-s" onclick="copyAdminCode()" style="padding:6px 14px;font-size:12px;">📋 نسخ الكود</button>
+    </div>
+  </div>
+</div>
 
 <header class="top-bar">
   <div class="logo"><div class="logo-ic">V</div><span>Volta <span style="color:var(--gold)">PRO</span></span></div>
@@ -407,20 +429,42 @@ function selectPlanWA(id) {
   window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
 }
 
+function generateUniqueCode(userKey, planId) {
+  const secret = "VOLTA_KEY_2026_X9"; // مفتاحك السري الخاص
+  const raw = (userKey + "|" + planId + "|" + secret).toLowerCase().trim();
+  let h1 = 0x811c9dc5, h2 = 0x1b873593;
+  for (let i = 0; i < raw.length; i++) {
+    h1 ^= raw.charCodeAt(i);
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= raw.charCodeAt(i);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  const part1 = (h1 >>> 0).toString(16).toUpperCase().padStart(4, '0').slice(0, 4);
+  const part2 = (h2 >>> 0).toString(16).toUpperCase().padStart(4, '0').slice(0, 4);
+  return `VLT-${planId}-${part1}${part2}`;
+}
+
 function redeemActivationCode() {
   const code = document.getElementById('act-code-input').value.trim().toUpperCase();
   if (!code) return msg('Please enter the activation code');
-    let planId = SECRET_CODES[code];
-  const last4 = (st.waPhone || '').replace(/\D/g, '').slice(-4);
-  if (!planId && last4.length === 4 && code.endsWith('-' + last4)) {
-    const m = code.match(/^VIP([1-9])-/);
-    if (m) planId = parseInt(m[1]);
+
+  st.usedCodes = st.usedCodes || [];
+  if (st.usedCodes.includes(code)) return msg('This code has already been used!');
+
+  const userKey = (st.waPhone || st.email || st.user || '').replace(/\s+/g, '');
+  let matchedPlanId = null;
+
+  for (let i = 1; i <= PLANS.length; i++) {
+    if (code === generateUniqueCode(userKey, i)) {
+      matchedPlanId = i;
+      break;
+    }
   }
 
-  if (!planId) return msg('Invalid activation code! Contact Administration');
-  st.usedCodes = st.usedCodes || [];
-  if (st.usedCodes.includes(code)) return msg('This code has already been used');
+  if (!matchedPlanId) return msg('Invalid code for your account!');
   st.usedCodes.push(code);
+  const planId = matchedPlanId;
+
 
   const p = PLANS.find(x => x.id === planId);
   st.act.push({...p, uid: Date.now(), last: Date.now()});
@@ -602,6 +646,43 @@ render();
     st = { bal: 0, earned: 0, act: [], tx: [], waDone: false };
     oldLogout();
   };
+  // تشغيل اللوحة السرية بالضغط 5 مرات على شعار الموقع
+let logoClicks = 0, logoTimer;
+const logoEl = document.querySelector('.logo-ic');
+if (logoEl) {
+  logoEl.style.cursor = 'pointer';
+  logoEl.addEventListener('click', () => {
+    logoClicks++;
+    clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => { logoClicks = 0; }, 2000);
+    if (logoClicks >= 5) {
+      logoClicks = 0;
+      const pass = prompt("أدخل رمز الإدارة السري:");
+      if (pass === "2026") {
+        const sel = document.getElementById('adm-plan-id');
+        sel.innerHTML = PLANS.map(p => `<option value="${p.id}">${p.name} ($${p.price})</option>`).join('');
+        document.getElementById('admin-gen-modal').style.display = 'flex';
+      }
+    }
+  });
+}
+
+window.adminCreateCode = function() {
+  const rawUser = document.getElementById('adm-user-key').value.replace(/\s+/g, '');
+  const planId = parseInt(document.getElementById('adm-plan-id').value);
+  if (!rawUser) return alert("يرجى إدخال رقم هاتف أو بريد المستخدم أولاً!");
+  
+  const finalCode = generateUniqueCode(rawUser, planId);
+  document.getElementById('adm-generated-code').innerText = finalCode;
+  document.getElementById('adm-result-box').style.display = 'block';
+};
+
+window.copyAdminCode = function() {
+  const codeText = document.getElementById('adm-generated-code').innerText;
+  navigator.clipboard.writeText(codeText);
+  msg("تم نسخ كود التفعيل بنجاح!");
+};
+
 </script>
 </body>
 </html>

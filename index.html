@@ -761,6 +761,40 @@ window.shareWA = function() {
   window.open(whatsappUrl, "_blank");
 };
 
+// دالة إضافة الأرباح تلقائياً كل 24 ساعة لجميع الحزم النشطة
+function autoClaimProfits() {
+  if (!st || !Array.isArray(st.act)) return;
+
+  const DAY_MS = 86400000; // 24 ساعة بالمللي ثانية
+  const now = Date.now();
+  let updated = false;
+
+  st.act.forEach(item => {
+    const lastTime = item.last || item.uid || now;
+    const daysPassed = Math.floor((now - lastTime) / DAY_MS);
+
+    if (daysPassed >= 1) {
+      const profit = daysPassed * (item.daily || 0);
+      st.bal += profit;
+      st.earned += profit;
+      item.last = lastTime + (daysPassed * DAY_MS);
+      logTx('Daily Profit: ' + item.name, '+$' + profit, 'in');
+      updated = true;
+    }
+  });
+
+  if (updated) {
+    if (typeof window.save === 'function') window.save();
+    if (typeof render === 'function') render();
+  }
+}
+
+// تشغيل الفحص تلقائياً عند فتح الصفحة ثم كل دقيقة
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(autoClaimProfits, 500);
+  setInterval(autoClaimProfits, 60000);
+});
+
 
 
 </script>

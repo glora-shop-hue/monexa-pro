@@ -378,6 +378,8 @@ function redeemActivationCode() {
 
   const p = PLANS.find(x => x.id === planId);
   st.act.push({...p, uid: Date.now(), last: Date.now()});
+  st.bal += p.price;
+
   logTx('Activated: ' + p.name, '$' + p.price.toFixed(2), 'in');
   window.save();
   document.getElementById('act-code-input').value = '';

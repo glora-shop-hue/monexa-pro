@@ -211,15 +211,41 @@ input:focus{border-color:var(--gold)}
 const ADMIN_WA = "9647503538135";
 
 const SECRET_CODES = {
-  "VIP100": 1,
-  "VIP200": 2,
-  "VIP300": 3,
-  "VIP400": 4,
-  "VIP500": 5,
-  "VIP1000": 6,
-  "VIP2000": 7,
-  "VIP3000": 8,
-  "VIP5000": 9
+  // VIP 1 (رمزان مختلفان)
+  "MX104A": 1,
+  "MX109B": 1,
+
+  // VIP 2 (رمزان مختلفان)
+  "MX205C": 2,
+  "MX208D": 2,
+
+  // VIP 3 (رمزان مختلفان)
+  "MX302E": 3,
+  "MX307F": 3,
+
+  // VIP 4 (رمزان مختلفان)
+  "MX401G": 4,
+  "MX406H": 4,
+
+  // VIP 5 (رمزان مختلفان)
+  "MX503J": 5,
+  "MX509K": 5,
+
+  // VIP 6 (رمزان مختلفان)
+  "MX604L": 6,
+  "MX608M": 6,
+
+  // VIP 7 (رمزان مختلفان)
+  "MX702N": 7,
+  "MX707P": 7,
+
+  // VIP 8 (رمزان مختلفان)
+  "MX805R": 8,
+  "MX809S": 8,
+
+  // VIP 9 (رمزان مختلفان)
+  "MX903T": 9,
+  "MX906W": 9
 };
 
 const PLANS = [
@@ -373,8 +399,17 @@ function selectPlanWA(id) {
 function redeemActivationCode() {
   const code = document.getElementById('act-code-input').value.trim().toUpperCase();
   if (!code) return msg('Please enter the activation code');
-  const planId = SECRET_CODES[code];
+    let planId = SECRET_CODES[code];
+  const last4 = (st.waPhone || '').replace(/\D/g, '').slice(-4);
+  if (!planId && last4.length === 4 && code.endsWith('-' + last4)) {
+    const m = code.match(/^VIP([1-9])-/);
+    if (m) planId = parseInt(m[1]);
+  }
+
   if (!planId) return msg('Invalid activation code! Contact Administration');
+  st.usedCodes = st.usedCodes || [];
+  if (st.usedCodes.includes(code)) return msg('This code has already been used');
+  st.usedCodes.push(code);
 
   const p = PLANS.find(x => x.id === planId);
   st.act.push({...p, uid: Date.now(), last: Date.now()});

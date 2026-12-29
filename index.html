@@ -254,6 +254,25 @@ input:focus{border-color:var(--gold)}
   <button onclick="tab('v-with',2)"><span>↑</span>Withdraw</button>
   <button onclick="tab('v-hist',3)"><span>≡</span>History</button>
 </nav>
+<!-- Firebase Initialization -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com/firebasejs/13.5.1/firebase-app.js
+
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAmh5J5clS2EUMyJ-OCzcdZ2fGErtmU-zc",
+    authDomain: "monexa-pro-2026.firebaseapp.com",
+    projectId: "monexa-pro-2026",
+    storageBucket: "monexa-pro-2026.firebasestorage.app",
+    messagingSenderId: "787866184446",
+    appId: "1:787866184446:web:2025e94ae635462f48d3af"
+  };
+
+  // تهيئة التطبيق وجعله متاحاً لباقي أجزاء الموقع
+  const app = initializeApp(firebaseConfig);
+  window.firebaseApp = app;
+</script>
+
 <script>
 const ADMIN_WA = "9647503538135";
 

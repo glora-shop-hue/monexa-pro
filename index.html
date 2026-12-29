@@ -24,8 +24,9 @@ body{margin:0;background:radial-gradient(circle at 50% 0%,#2b0912 0%,var(--bg) 7
 .logo-ic{width:28px;height:28px;background:linear-gradient(135deg,var(--xmas-red),var(--xmas-dark));border:1px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);font-weight:900}
 .badge{background:rgba(245,197,66,.12);color:var(--gold);border:1px solid rgba(245,197,66,.4);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
 .logout-btn{background:rgba(211,47,47,.2);color:#ff8a80;border:1px solid rgba(211,47,47,.4);padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer}
-.ticker{background:#12080b;padding:7px 14px;font-size:11px;color:var(--mut);border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:7px}
-.dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px var(--gold)}
+.ticker{background:#12080b;padding:7px 14px;font-size:11px;color:var(--gold);border-bottom:1px solid var(--brd);overflow:hidden;white-space:nowrap}
+.ticker-text{display:inline-block;padding-left:100%;animation:marquee 18s linear infinite}
+@keyframes marquee{0%{transform:translate(0,0)}100%{transform:translate(-100%,0)}}
 .container{max-width:520px;margin:0 auto;padding:14px}
 .hero{background:linear-gradient(145deg,#291118,#14090c);border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .bal-lbl{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
@@ -46,9 +47,9 @@ h3{font-size:15px;margin:18px 0 10px;color:var(--gold)}
 .p-card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:15px;margin-bottom:12px;position:relative}
 .p-card.hot{border-color:rgba(245,197,66,.55);background:linear-gradient(180deg,#211015 0%,var(--card) 100%)}
 .tag{position:absolute;top:12px;right:12px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:2px 8px;border-radius:5px}
-.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:10px;border-radius:10px;margin:10px 0;text-align:center;border:1px solid rgba(255,255,255,.03)}
-.p-grid small{display:block;font-size:10px;color:var(--mut)}
-.p-grid strong{font-size:13px}
+.p-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:var(--bg);padding:10px;border-radius:10px;margin:10px 0;text-align:center;border:1px solid rgba(255,255,255,.03)}
+.p-grid small{display:block;font-size:11px;color:var(--mut)}
+.p-grid strong{font-size:14px}
 .box{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;margin-top:10px}
 .w-copy{background:var(--bg);border:1px dashed var(--gold);padding:10px;border-radius:8px;font-family:monospace;font-size:11px;color:var(--gold);word-break:break-all;margin:8px 0;text-align:center}
 label{display:block;font-size:12px;color:var(--mut);margin-bottom:5px}
@@ -58,7 +59,8 @@ input:focus{border-color:var(--gold)}
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--brd);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 10px;z-index:99}
 .nav button{background:none;border:none;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 .nav button.active{color:var(--gold)}
-.toast{position:fixed;top:25px;left:50%;transform:translateX(-50%);background:var(--elev);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:20px;font-size:12px;z-index:10000;display:none;box-shadow:0 5px 15px rgba(0,0,0,.6)}
+.toast{position:fixed;top:25px;left:50%;transform:translateX(-50%);background:var(--elev);color:#fff;border:1px solid var(--gold);padding:9px 18px;border-radius:20px;font-size:12px;z-index:10002;display:none;box-shadow:0 5px 15px rgba(0,0,0,.6)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:10001;display:none;align-items:center;justify-content:center;padding:20px}
 </style>
 </head>
 <body>
@@ -89,6 +91,32 @@ input:focus{border-color:var(--gold)}
   </div>
 </div>
 
+<div id="wa-onboarding" class="modal-bg">
+  <div class="auth-box" style="border-color:var(--gold)">
+    <h3 style="text-align:center;margin-top:0;font-size:18px">Complete Investor Profile</h3>
+    <p style="text-align:center;font-size:12px;color:var(--mut);margin-bottom:16px">Enter your WhatsApp details to connect with Administration & unlock plans</p>
+    <label>Full Name *</label>
+    <input type="text" id="onb-name" placeholder="Your full name">
+    <label>WhatsApp Number *</label>
+    <input type="tel" id="onb-phone" placeholder="e.g. +9639XXXXXXXX">
+    <label>Name of the person who invited you (Optional)</label>
+    <input type="text" id="onb-inviter" placeholder="Inviter's full name">
+    <button class="btn btn-s" onclick="completeOnboarding()">Confirm & Send to WhatsApp</button>
+  </div>
+</div>
+
+<div id="code-modal" class="modal-bg">
+  <div class="auth-box" style="border-color:var(--green)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0;color:var(--green)">Activate Plan with Code</h3>
+      <span onclick="closeModal('code-modal')" style="cursor:pointer;font-size:20px;color:var(--mut)">&times;</span>
+    </div>
+    <p style="font-size:12px;color:var(--mut);margin-bottom:14px">Enter the activation code sent to you by Administration on WhatsApp after deposit:</p>
+    <input type="text" id="act-code-input" placeholder="e.g. PRO100" style="text-transform:uppercase;text-align:center;font-weight:bold;letter-spacing:2px">
+    <button class="btn btn-s" onclick="redeemActivationCode()">Activate Plan Now</button>
+  </div>
+</div>
+
 <header class="top-bar">
   <div class="logo"><div class="logo-ic">M</div><span>MONEXA <span style="color:var(--gold)">PRO</span></span></div>
   <div style="display:flex;align-items:center;gap:6px">
@@ -96,7 +124,7 @@ input:focus{border-color:var(--gold)}
     <button class="logout-btn" onclick="logout()">Logout</button>
   </div>
 </header>
-<div class="ticker"><span class="dot"></span><span id="feed">User 0x89...4f just withdrew $145.00 USDT</span></div>
+<div class="ticker"><div class="ticker-text">✨ Welcome to MONEXA PRO — Invite 5 active investors and get an instant $90 bonus — Choose your plan and contact Administration via WhatsApp to activate your account safely ✨</div></div>
 
 <div class="container">
   <div id="v-home" class="view active">
@@ -112,56 +140,58 @@ input:focus{border-color:var(--gold)}
         <button class="btn btn-d" onclick="tab('v-with',2)">Withdraw</button>
       </div>
     </div>
+
     <div class="box" style="margin-top:14px;border-color:rgba(245,197,66,.4)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <strong style="color:var(--gold);font-size:14px">Invite Friends (10% Commission)</strong>
-        <span style="font-size:11px;color:var(--green)">Holiday Bonus</span>
+        <strong style="color:var(--gold);font-size:13px">Invite Team (Invite 5 Investors & Get $90)</strong>
+        <span style="font-size:11px;color:var(--green)">$90 Bonus</span>
       </div>
-<div class="w-copy" id="ref-link" style="margin:6px 0"><script>document.write(location.href.split('?')[0])</script></div>
-       
- 
-
+      <div class="w-copy" id="ref-link" style="margin:6px 0"><script>document.write(location.href.split('?')[0])</script></div>
       <div class="grid2" style="margin-top:8px">
         <button class="btn btn-d" style="padding:9px;font-size:12px" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').innerText);msg('Referral link copied')">Copy Link</button>
-       <button type="button" class="btn btn-s" style="padding:9px;font-size:12px" onclick="const u=document.getElementById('ref-link').innerText; if(navigator.share){navigator.share({title:'MONEXA PRO',text:'Join MONEXA PRO Holiday Bonus:',url:u})}else{location.href='whatsapp://send?text='+encodeURIComponent('Join MONEXA PRO: '+u)}">Share WhatsApp</button>
+        <button type="button" class="btn btn-s" style="padding:9px;font-size:12px" onclick="const u=document.getElementById('ref-link').innerText; if(navigator.share){navigator.share({title:'MONEXA PRO',text:'Join MONEXA PRO:',url:u})}else{location.href='whatsapp://send?text='+encodeURIComponent('Join MONEXA PRO: '+u)}">Share WhatsApp</button>
       </div>
     </div>
-    <h3>Active Investments</h3>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
+      <h3 style="margin:0">Active Investments</h3>
+      <button class="btn btn-s" style="width:auto;padding:6px 12px;font-size:11px" onclick="openModal('code-modal')">🔑 Activate with Code</button>
+    </div>
     <div id="act-list"></div>
+
     <h3>Investment Plans</h3>
     <div id="plans-list"></div>
   </div>
 
   <div id="v-dep" class="view">
-    <div class="box">
-      <h3 style="margin-top:0;color:var(--gold)">Deposit USDT</h3>
-      <label>Select Network:</label>
-      <select id="d-net" onchange="updateWalletAddr()">
-        <option value="BEP20">USDT (BEP20 - BSC)</option>
-        <option value="TRC20">USDT (TRC20 - TRON)</option>
-      </select>
-      <p style="font-size:12px;color:var(--mut);margin:0 0 6px">Send the amount to the official platform address then confirm:</p>
-      <div class="w-copy" id="wallet-addr">0x4d98b231d96d13b34c23bb896b284626de50eb65</div>
-      <button class="btn btn-d" style="margin-bottom:14px" onclick="copyAddr()">Copy Wallet Address</button>
-      <label>Amount Sent ($)</label>
-      <input type="number" id="d-amt" placeholder="Minimum 20">
-      <button class="btn btn-g" onclick="doDeposit()">Confirm Deposit</button>
+    <div class="box" style="text-align:center">
+      <h3 style="margin-top:0;color:var(--gold)">Direct Deposit via Administration</h3>
+      <p style="font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:18px">To protect your funds and ensure accurate network transfer, wallet addresses are provided directly by Administration via WhatsApp.</p>
+      <button class="btn btn-s" onclick="contactDepositWA()">Request Wallet Address on WhatsApp</button>
     </div>
   </div>
 
   <div id="v-with" class="view">
     <div class="box">
-      <h3 style="margin-top:0;color:var(--gold)">Withdraw Profits (USDT)</h3>
-      <label>Select Withdrawal Network:</label>
-      <select id="w-net">
-        <option value="BEP20">USDT (BEP20 - BSC)</option>
-        <option value="TRC20">USDT (TRC20 - TRON)</option>
+      <h3 style="margin-top:0;color:var(--gold)">Withdraw Profits & Bonuses</h3>
+      <label>Withdrawal Type:</label>
+      <select id="w-type" onchange="toggleWithdrawFields()">
+        <option value="Monthly Profit">Monthly Profits Withdrawal</option>
+        <option value="Team Bonus ($90)">Team Bonus ($90 - 5 Active Investors)</option>
       </select>
-      <label>Your Receiving Wallet Address</label>
-      <input type="text" id="w-addr" placeholder="Enter wallet address for selected network">
-      <label>Amount to Withdraw ($)</label>
-      <input type="number" id="w-amt" placeholder="Minimum 10">
-      <button class="btn btn-g" onclick="doWithdraw()">Submit Withdrawal</button>
+      <label>Full Name:</label>
+      <input type="text" id="w-name" placeholder="Enter your registered full name">
+      <div id="w-amt-box">
+        <label>Amount to Withdraw ($):</label>
+        <input type="number" id="w-amt" placeholder="Enter profit amount">
+      </div>
+      <div id="w-team-box" style="display:none">
+        <label>Names of the 5 Invited Investors:</label>
+        <input type="text" id="w-team-names" placeholder="Write the 5 names separated by commas">
+      </div>
+      <label>Receiving Method (Wallet Address or Local Transfer Name/Phone):</label>
+      <input type="text" id="w-addr" placeholder="Enter wallet address or transfer details">
+      <button class="btn btn-s" onclick="doWithdrawWhatsApp()">Send Withdrawal Request via WhatsApp</button>
     </div>
   </div>
 
@@ -178,6 +208,32 @@ input:focus{border-color:var(--gold)}
   <button onclick="tab('v-hist',3)"><span>≡</span>History</button>
 </nav>
 <script>
+const ADMIN_WA = "9647503538135";
+
+const SECRET_CODES = {
+  "PRO100": 1,
+  "PRO200": 2,
+  "PRO300": 3,
+  "PRO400": 4,
+  "PRO500": 5,
+  "PRO1000": 6,
+  "PRO2000": 7,
+  "PRO3000": 8,
+  "PRO5000": 9
+};
+
+const PLANS = [
+  {id:1, name:"VIP 1 • Starter Plan", price:100, daily:3, hot:false},
+  {id:2, name:"VIP 2 • Growth Plan", price:200, daily:6, hot:true},
+  {id:3, name:"VIP 3 • Elite Plan", price:300, daily:9, hot:false},
+  {id:4, name:"VIP 4 • Silver Plan", price:400, daily:12, hot:false},
+  {id:5, name:"VIP 5 • Pro Investor", price:500, daily:15, hot:false},
+  {id:6, name:"VIP 6 • Platinum Plan", price:1000, daily:30, hot:true},
+  {id:7, name:"VIP 7 • Executive VIP", price:2000, daily:60, hot:false},
+  {id:8, name:"VIP 8 • Pioneer VIP", price:3000, daily:90, hot:false},
+  {id:9, name:"VIP 9 • Diamond VIP", price:5000, daily:150, hot:true}
+];
+
 for(let i=0; i<22; i++){
   const s = document.createElement('div');
   s.className = 'snow-dot';
@@ -191,15 +247,59 @@ for(let i=0; i<22; i++){
 }
 
 let authMode = 'login';
+let st = JSON.parse(localStorage.getItem('nxPro')) || {bal:0, earned:0, act:[], tx:[], waDone:false, fullName:'', waPhone:'', inviter:''};
+window.save = () => localStorage.setItem('nxPro', JSON.stringify(st));
+
+function msg(t) {
+  const el = document.getElementById('toast');
+  el.innerText = t; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 2800);
+}
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function checkOnboarding() {
+  if (!st.waDone) {
+    if (st.fullName) document.getElementById('onb-name').value = st.fullName;
+    openModal('wa-onboarding');
+  }
+}
+
+function completeOnboarding() {
+  const name = document.getElementById('onb-name').value.trim();
+  const phone = document.getElementById('onb-phone').value.trim();
+  const inviter = document.getElementById('onb-inviter').value.trim() || "None";
+
+  if (name.length < 2) return msg('Please enter your full name');
+  if (phone.length < 6) return msg('Please enter a valid WhatsApp number');
+
+  st.fullName = name;
+  st.waPhone = phone;
+  st.inviter = inviter;
+  st.waDone = true;
+  document.getElementById('user-display').innerText = name;
+  window.save();
+  closeModal('wa-onboarding');
+
+  const waText = "🟢 *تسجيل مستثمر جديد في الموقع*%0A" +
+                 "• الاسم: " + encodeURIComponent(name) + "%0A" +
+                 "• رقم الهاتف: " + encodeURIComponent(phone) + "%0A" +
+                 "• اسم الشخص الذي قام بدعوتك: " + encodeURIComponent(inviter);
+  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+}
+
 function checkAuth() {
   const user = JSON.parse(localStorage.getItem('nxUser'));
   if (user && user.loggedIn) {
     document.getElementById('auth-screen').style.display = 'none';
-    document.getElementById('user-display').innerText = user.name || user.email;
+    document.getElementById('user-display').innerText = st.fullName || user.name || user.email;
+    checkOnboarding();
   } else {
     document.getElementById('auth-screen').style.display = 'flex';
   }
 }
+
 function switchAuth(mode) {
   authMode = mode;
   document.getElementById('tab-login').classList.toggle('active', mode === 'login');
@@ -207,6 +307,7 @@ function switchAuth(mode) {
   document.getElementById('name-field').style.display = mode === 'reg' ? 'block' : 'none';
   document.getElementById('auth-btn').innerText = mode === 'login' ? 'Login to Platform' : 'Create Account & Login';
 }
+
 function submitAuth() {
   const name = document.getElementById('auth-name').value.trim();
   const email = document.getElementById('auth-user').value.trim();
@@ -217,7 +318,9 @@ function submitAuth() {
   const savedUser = JSON.parse(localStorage.getItem('nxUser'));
   if (authMode === 'reg') {
     localStorage.setItem('nxUser', JSON.stringify({name, email, pass, loggedIn: true}));
-    msg('Account created successfully! Welcome');
+    st.fullName = name;
+    window.save();
+    msg('Account created! Complete your profile');
     checkAuth();
   } else {
     if (savedUser && (savedUser.email !== email || savedUser.pass !== pass)) return msg('Invalid login credentials');
@@ -228,65 +331,61 @@ function submitAuth() {
     checkAuth();
   }
 }
-function logout() {
+
+window.logout = function() {
   const user = JSON.parse(localStorage.getItem('nxUser'));
   if (user) { user.loggedIn = false; localStorage.setItem('nxUser', JSON.stringify(user)); }
   checkAuth(); msg('Logged out');
 }
 
-let st = JSON.parse(localStorage.getItem('nxPro')) || {bal:0, earned:0, act:[], tx:[]};
-const save = () => localStorage.setItem('nxPro', JSON.stringify(st));
-function msg(t) {
-  const el = document.getElementById('toast');
-  el.innerText = t; el.style.display = 'block';
-  setTimeout(() => el.style.display = 'none', 2800);
-}
-const PLANS = [
-  {id:1, name:"VIP 1 • Starter Plan", price:20, daily:1.6, days:30, hot:false},
-  {id:2, name:"VIP 2 • Growth Plan", price:50, daily:4.5, days:30, hot:true},
-  {id:3, name:"VIP 3 • Elite Plan", price:150, daily:15, days:30, hot:false},
-  {id:4, name:"VIP 4 • Pro Investor", price:500, daily:55, days:30, hot:false},
-  {id:5, name:"VIP 5 • Platinum Plan", price:1000, daily:120, days:30, hot:false},
-  {id:6, name:"VIP 6 • Executive VIP", price:2000, daily:260, days:30, hot:true}
-];
 function tab(id, i) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('.nav button').forEach((b, idx) => b.classList.toggle('active', idx === i));
+  if (id === 'v-with' && st.fullName) document.getElementById('w-name').value = st.fullName;
   render();
 }
-const WALLETS = {
-  BEP20: "0x4d98b231d96d13b34c23bb896b284626de50eb65",
-  TRC20: "TUT8Sdi5heCEyM8mkwgyXdXxAaomtRvPVi"
-};
-function updateWalletAddr() {
-  document.getElementById('wallet-addr').innerText = WALLETS[document.getElementById('d-net').value];
-}
-function copyAddr() {
-  navigator.clipboard.writeText(document.getElementById('wallet-addr').innerText);
-  msg('Wallet address copied');
-}
+
 function logTx(title, amt, type) {
-  const time = new Date().toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+  const time = new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
   st.tx.unshift({title, amt, type, time});
 }
-function doDeposit() {
-  const net = document.getElementById('d-net').value;
-  const a = parseFloat(document.getElementById('d-amt').value);
-  if (!a || a < 20) return msg('Minimum deposit is 20 USDT');
-  st.bal += a;
-  logTx('Deposit USDT (' + net + ')', '+' + a.toFixed(2), 'in');
-  save(); document.getElementById('d-amt').value = '';
-  msg('Successfully added $' + a.toFixed(2)); tab('v-home', 0);
+
+function contactDepositWA() {
+  const name = st.fullName || document.getElementById('user-display').innerText;
+  const waText = "🟡 *طلب عنوان محفظة للإيداع*%0A" +
+                 "• الاسم: " + encodeURIComponent(name) + "%0A" +
+                 "أرجو إرسال عنوان محفظتكم للشحن.";
+  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
 }
-function buy(id) {
+
+function selectPlanWA(id) {
   const p = PLANS.find(x => x.id === id);
-  if (st.bal < p.price) { msg('Insufficient balance'); return tab('v-dep', 1); }
-  st.bal -= p.price;
-  st.act.push({...p, uid: Date.now(), last: 0});
-  logTx('Subscribed: ' + p.name, '-' + p.price.toFixed(2), 'out');
-  save(); msg('Plan activated successfully'); render();
+  const name = st.fullName || document.getElementById('user-display').innerText;
+  const waText = "🟡 *طلب الاشتراك في باقة استثمار*%0A" +
+                 "• الاسم: " + encodeURIComponent(name) + "%0A" +
+                 "• الباقة المختارة: " + encodeURIComponent(p.name) + "%0A" +
+                 "• القيمة: " + p.price + " دولاراً%0A" +
+                 "أرجو إرسال عنوان محفظتكم للشحن.";
+  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
 }
+
+function redeemActivationCode() {
+  const code = document.getElementById('act-code-input').value.trim().toUpperCase();
+  if (!code) return msg('Please enter the activation code');
+  const planId = SECRET_CODES[code];
+  if (!planId) return msg('Invalid activation code! Contact Administration');
+
+  const p = PLANS.find(x => x.id === planId);
+  st.act.push({...p, uid: Date.now(), last: Date.now()});
+  logTx('Activated: ' + p.name, '$' + p.price.toFixed(2), 'in');
+  window.save();
+  document.getElementById('act-code-input').value = '';
+  closeModal('code-modal');
+  msg('Plan ' + p.name + ' activated successfully!');
+  render();
+}
+
 function claim(uid) {
   const item = st.act.find(x => x.uid === uid);
   if (!item) return;
@@ -294,36 +393,69 @@ function claim(uid) {
   item.last = Date.now();
   st.bal += item.daily; st.earned += item.daily;
   logTx('Daily Profit: ' + item.name, '+' + item.daily.toFixed(2), 'in');
-  save(); msg('Added $' + item.daily.toFixed(2)); render();
+  window.save(); msg('Added $' + item.daily.toFixed(2)); render();
 }
-function doWithdraw() {
-  const net = document.getElementById('w-net').value;
-  const w = document.getElementById('w-addr').value.trim();
-  const a = parseFloat(document.getElementById('w-amt').value);
-  if (w.length < 8) return msg('Enter a valid wallet address');
-  if (!a || a < 10) return msg('Minimum withdrawal is 10 USDT');
-  if (a > st.bal) return msg('Insufficient balance');
-  st.bal -= a;
-  logTx('Withdraw USDT (' + net + ')', '-' + a.toFixed(2), 'out');
-  save(); document.getElementById('w-amt').value = '';
-  msg('Withdrawal submitted via ' + net); tab('v-hist', 3);
+
+function toggleWithdrawFields() {
+  const type = document.getElementById('w-type').value;
+  if (type.includes('Team Bonus')) {
+    document.getElementById('w-amt-box').style.display = 'none';
+    document.getElementById('w-team-box').style.display = 'block';
+  } else {
+    document.getElementById('w-amt-box').style.display = 'block';
+    document.getElementById('w-team-box').style.display = 'none';
+  }
+}
+
+function doWithdrawWhatsApp() {
+  const type = document.getElementById('w-type').value;
+  const name = document.getElementById('w-name').value.trim();
+  const addr = document.getElementById('w-addr').value.trim();
+
+  if (name.length < 2) return msg('Enter your full name');
+  if (addr.length < 4) return msg('Enter wallet address or receiving details');
+
+  let waText = "";
+  if (type.includes('Team Bonus')) {
+    const teamNames = document.getElementById('w-team-names').value.trim();
+    if (teamNames.length < 5) return msg('Please enter the 5 invited investors names');
+    logTx('Team Bonus Request ($90)', '-90.00', 'out');
+    waText = "🏆 *طلب مكافأة الفريق (5 أعضاء - 90 دولاراً)*%0A" +
+             "• الاسم: " + encodeURIComponent(name) + "%0A" +
+             "• أسماء المدعوين الخمسة: " + encodeURIComponent(teamNames) + "%0A" +
+             "• طريقة الاستلام: " + encodeURIComponent(addr);
+  } else {
+    const amt = parseFloat(document.getElementById('w-amt').value);
+    if (!amt || amt <= 0) return msg('Enter a valid amount');
+    logTx('Monthly Profit Withdrawal Request', '-' + amt.toFixed(2), 'out');
+    waText = "🔵 *طلب سحب أرباح شهرية*%0A" +
+             "• الاسم: " + encodeURIComponent(name) + "%0A" +
+             "• المبلغ المطلوب: " + amt + " دولاراً%0A" +
+             "• طريقة الاستلام: " + encodeURIComponent(addr);
+  }
+
+  window.save();
+  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+  tab('v-hist', 3);
 }
 function render() {
   document.getElementById('bal').innerText = st.bal.toFixed(2);
   document.getElementById('earned').innerText = '$' + st.earned.toFixed(2);
   document.getElementById('acount').innerText = st.act.length;
   document.getElementById('tier').innerText = st.act.length ? 'VIP Investor' : 'Standard';
+
   const pDiv = document.getElementById('plans-list'); pDiv.innerHTML = '';
   PLANS.forEach(p => {
     pDiv.innerHTML += '<div class="p-card ' + (p.hot ? 'hot' : '') + '">' + (p.hot ? '<span class="tag">POPULAR</span>' : '') +
       '<strong>' + p.name + '</strong><div class="p-grid"><div><small>Price</small><strong>$' + p.price + '</strong></div>' +
-      '<div><small>Daily Profit</small><strong style="color:var(--green)">+$' + p.daily + '</strong></div>' +
-      '<div><small>Total Return</small><strong>$' + (p.daily * p.days) + '</strong></div></div>' +
-      '<button class="btn btn-g" onclick="buy(' + p.id + ')">Invest Now ($' + p.price + ')</button></div>';
+      '<div><small>Daily Profit</small><strong style="color:var(--green)">+$' + p.daily + ' USD</strong></div></div>' +
+      '<button class="btn btn-g" onclick="selectPlanWA(' + p.id + ')">Invest $' + p.price + '</button></div>';
   });
+
   const aDiv = document.getElementById('act-list'), now = Date.now();
-  if (!st.act.length) { aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet.</p>'; }
-  else {
+  if (!st.act.length) {
+    aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet. Contact WhatsApp to deposit or click "Activate with Code".</p>';
+  } else {
     aDiv.innerHTML = '';
     st.act.forEach(x => {
       const ok = (now - x.last) >= 86400000;
@@ -333,32 +465,26 @@ function render() {
         ' onclick="claim(' + x.uid + ')">' + (ok ? 'Claim Profit' : 'Claimed ✓') + '</button></div>';
     });
   }
+
   const tDiv = document.getElementById('tx-list');
   if (!st.tx.length) { tDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No transactions yet.</p>'; }
   else {
     tDiv.innerHTML = '';
     st.tx.forEach(t => {
-      tDiv.innerHTML += '<div class="tx-row"><div><strong style="font-size:13px">' + t.title + '</strong>' +
+      tDiv.innerHTML += '<div class="tx-row"><div><strong style="font-size:13px">' + t.title + '</strong><br>' +
         '<small style="color:var(--mut);font-size:11px">' + t.time + '</small></div>' +
-        '<strong style="color:' + (t.type === 'in' ? 'var(--green)' : 'var(--red)') + '">' + t.amt + ' USDT</strong></div>';
+        '<strong style="color:' + (t.type === 'in' ? 'var(--green)' : 'var(--red)') + '">' + t.amt + '</strong></div>';
     });
   }
 }
-const chars = "0123456789abcdef";
-const randHex = (n) => Array.from({length: n}, () => chars[Math.floor(Math.random() * 16)]).join('');
-const actions = [
-  () => `User 0x${randHex(2)}...${randHex(2)} just withdrew $${(Math.random() * 480 + 20).toFixed(2)} USDT`,
-  () => `User 0x${randHex(2)}...${randHex(2)} activated VIP ${Math.floor(Math.random() * 6) + 1} Plan`,
-  () => `User 0x${randHex(2)}...${randHex(2)} just deposited $${[50, 150, 500, 1000, 2000][Math.floor(Math.random() * 5)]}.00 USDT`
-];
-setInterval(() => { document.getElementById('feed').innerText = actions[Math.floor(Math.random() * actions.length)](); }, 3500);
+
 checkAuth();
 render();
 </script>
 
 <script type="module">
-    const cdn = "https://www." + "gstatic.com/firebasejs/11.0.1/";
-
+ const cdn = "https://www.gstatic.com/firebasejs/11.0.1/";
+ 
   const { initializeApp } = await import(cdn + "firebase-app.js");
   const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
   const { getFirestore, doc, getDoc, setDoc } = await import(cdn + "firebase-firestore.js");
@@ -391,23 +517,25 @@ render();
     if (user) {
       currentUid = user.uid;
       document.getElementById('auth-screen').style.display = 'none';
-      document.getElementById('user-display').innerText = user.displayName || user.email;
       try {
         const snap = await getDoc(doc(db, "users", user.uid));
         if (snap.exists()) {
-          st = snap.data();
+          st = Object.assign(st, snap.data());
         } else {
-          st = { bal: 0, earned: 0, act: [], tx: [], email: user.email };
+          st.fullName = user.displayName || '';
+          st.email = user.email;
           await setDoc(doc(db, "users", user.uid), st);
         }
+        document.getElementById('user-display').innerText = st.fullName || user.displayName || user.email;
+        checkOnboarding();
         render();
       } catch (e) {
-        msg('Cloud Sync Error: ' + e.message);
+        checkOnboarding();
       }
     }
   });
 
-  const oldSave = save;
+  const oldSave = window.save;
   window.save = async () => {
     oldSave();
     if (currentUid) {
@@ -419,14 +547,13 @@ render();
     }
   };
 
-  const oldLogout = logout;
+  const oldLogout = window.logout;
   window.logout = async () => {
     if (auth.currentUser) await signOut(auth);
     currentUid = null;
-    st = { bal: 0, earned: 0, act: [], tx: [] };
+    st = { bal: 0, earned: 0, act: [], tx: [], waDone: false };
     oldLogout();
   };
 </script>
 </body>
 </html>
-<!--  -->

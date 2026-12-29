@@ -755,13 +755,13 @@ window.copyRef = function() {
 };
 
 window.shareWA = function() {
-    const linkText = "https://github.io";
-    const message = encodeURIComponent("ادعُ أصدقاءك واربح المكافآت عبر هذا الرابط: " + linkText);
-    const whatsappUrl = "https://whatsapp.com" + "/send?text=" + message;
-
-
-    window.open(whatsappUrl, "_blank");
+  const linkText = window.location.href;
+  const message = encodeURIComponent("هذا الرابط: " + linkText);
+  const whatsappUrl = "https://wa.me/?text=" + message;
+  window.open(whatsappUrl, "_blank");
 };
+
+
 
 </script>
 </body>

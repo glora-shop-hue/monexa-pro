@@ -430,8 +430,13 @@ function selectPlanWA(id) {
 }
 
 function generateUniqueCode(userKey, planId) {
-  const secret = "VOLTA_KEY_2026_X9"; // مفتاحك السري الخاص
-  const raw = (userKey + "|" + planId + "|" + secret).toLowerCase().trim();
+function generateUniqueCode(userKey, planId) {
+  const secret = "VOLTA_KEY_2026_X9";
+  let cleanKey = userKey.toLowerCase().trim();
+  if (!cleanKey.includes('@')) {
+    cleanKey = cleanKey.replace(/\D/g, '').slice(-9);
+  }
+  const raw = cleanKey + "|" + planId + "|" + secret;
   let h1 = 0x811c9dc5, h2 = 0x1b873593;
   for (let i = 0; i < raw.length; i++) {
     h1 ^= raw.charCodeAt(i);
@@ -451,8 +456,9 @@ function redeemActivationCode() {
   st.usedCodes = st.usedCodes || [];
   if (st.usedCodes.includes(code)) return msg('This code has already been used!');
 
-  const userKey = (st.waPhone || st.email || st.user || '').replace(/\s+/g, '');
+  const userKey = (st.waPhone || st.phone || st.email || (window.auth && window.auth.currentUser ? window.auth.currentUser.email : '') || st.fullName || '').toString();
   let matchedPlanId = null;
+
 
   for (let i = 1; i <= PLANS.length; i++) {
     if (code === generateUniqueCode(userKey, i)) {

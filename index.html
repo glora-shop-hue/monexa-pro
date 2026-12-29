@@ -164,19 +164,33 @@ input:focus{border-color:var(--gold)}
       </div>
     </div>
 
-    <div class="box" style="margin-top:14px;border-color:rgba(245,197,66,.4)">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-  <strong style="color:var(--gold);font-size:13px">Invite 5 friends and earn $100</strong>
-  <span style="font-size:11px;color:var(--green)">$100 Bonus</span>
-</div>
-<p style="font-size:11px;color:#ccc;margin:0 0 8px 0">The bonus is paid immediately once all 5 invitees deposit and activate their plans.</p>
+        <div class="box" style="margin-top:14px; border:1px solid var(--gold);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:var(--gold); font-size:13px;">Invite 5 Friends & Earn $100</strong>
+            <span style="font-size:11px; color:var(--green); font-weight:bold;">$100 Bonus</span>
+        </div>
+        <p style="font-size:11px; color:#ccc; margin:0 0 10px 0;">
+            Bonus is paid immediately once all 5 invitees deposit funds and activate their plans.
+        </p>
 
-      <div class="w-copy" id="ref-link" style="margin:6px 0"><script>document.write(location.href.split('?')[0])</script></div>
-      <div class="grid2" style="margin-top:8px">
-        <button class="btn btn-d" style="padding:9px;font-size:12px" onclick="navigator.clipboard.writeText(document.getElementById('ref-link').innerText);msg('Referral link copied')">Copy Link</button>
-        <button type="button" class="btn btn-s" style="padding:9px;font-size:12px" onclick="const u=document.getElementById('ref-link').innerText; if(navigator.share){navigator.share({title:'MONEXA PRO',text:'Join MONEXA PRO:',url:u})}else{location.href='whatsapp://send?text='+encodeURIComponent('Join MONEXA PRO: '+u)}">Share WhatsApp</button>
-      </div>
+        <!-- خط التقدم (Target Bar) -->
+        <div style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--gold); margin-bottom:4px;">
+                <span>Target Progress</span>
+                <span id="invite-count">0 / 5 Friends</span>
+            </div>
+            <div style="width:100%; background:rgba(255,255,255,0.1); height:8px; border-radius:8px; overflow:hidden;">
+                <div id="invite-progress" style="width:0%; height:100%; background:linear-gradient(90deg, var(--gold), var(--green)); transition:width 0.4s ease;"></div>
+            </div>
+        </div>
+
+        <div class="w-copy" id="ref-link" style="text-align:center;">https://github.io</div>
+        <div class="grid2" style="margin-top:8px;">
+            <button type="button" class="btn btn-d" style="padding:10px;" onclick="copyRef()">Copy Link</button>
+            <button type="button" class="btn btn-s" style="padding:10px;" onclick="shareWA()">Share via WhatsApp</button>
+        </div>
     </div>
+
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
       <h3 style="margin:0">Active Investments</h3>
@@ -604,9 +618,9 @@ render();
 
   const firebaseConfig = {
     apiKey: "AIzaSyAmh5J5clS2EUMyJ-OCzcdZ2fGErtmU-zc",
-    authDomain: "monexa-pro-2026" + ".firebaseapp.com",
-    projectId: "monexa-pro-2026",
-    storageBucket: "monexa-pro-2026" + ".firebasestorage.app",
+    authDomain: "Volta-pro-2026" + ".firebaseapp.com",
+    projectId: "Volta-pro-2026",
+    storageBucket: "Volta-pro-2026" + ".firebasestorage.app",
     messagingSenderId: "787866184446",
     appId: "1:787866184446:web:2025e94ae635462f48d3af"
   };
@@ -703,6 +717,19 @@ window.copyAdminCode = function() {
   navigator.clipboard.writeText(codeText);
   msg("تم نسخ كود التفعيل بنجاح!");
 };
+window.updateInviteTarget = function(count) {
+    const target = 5;
+    const current = Math.min(count, target);
+    const percent = (current / target) * 100;
+    
+    const countEl = document.getElementById("invite-count");
+    const barEl = document.getElementById("invite-progress");
+    
+    if (countEl) countEl.innerText = current + " / " + target + " Friends";
+    if (barEl) barEl.style.width = percent + "%";
+};
+
+updateInviteTarget(0);
 
 </script>
 </body>

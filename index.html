@@ -459,7 +459,6 @@ function redeemActivationCode() {
   const userKey = (st.waPhone || st.phone || st.email || (window.auth && window.auth.currentUser ? window.auth.currentUser.email : '') || st.fullName || '').toString();
   let matchedPlanId = null;
 
-
   for (let i = 1; i <= PLANS.length; i++) {
     if (code === generateUniqueCode(userKey, i)) {
       matchedPlanId = i;
@@ -468,11 +467,16 @@ function redeemActivationCode() {
   }
 
   if (!matchedPlanId) return msg('Invalid code for your account!');
+  
+  const p = PLANS.find(x => x.id === matchedPlanId);
+  
+  // التحقق من عدم وجود نفس الباقة مسبقاً لمنع التكرار
+  const alreadyExists = st.act.some(x => x.id === p.id);
+  if (alreadyExists) {
+    return msg('هذه الباقة مفعلة لديك بالفعل!');
+  }
+
   st.usedCodes.push(code);
-  const planId = matchedPlanId;
-
-
-  const p = PLANS.find(x => x.id === planId);
   st.act.push({...p, uid: Date.now(), last: Date.now()});
   st.bal += p.price;
 
@@ -483,6 +487,7 @@ function redeemActivationCode() {
   msg('Plan ' + p.name + ' activated successfully!');
   render();
 }
+
 
 function claim(uid) {
   const item = st.act.find(x => x.uid === uid);
@@ -537,6 +542,15 @@ function doWithdrawWhatsApp() {
   tab('v-hist', 3);
 }
 function render() {
+  // 1. إزالة أي تكرار قديم محفوظ في ذاكرة المتصفح وترتيب الباقات تصاعدياً
+  const uniqueMap = new Map();
+  st.act.forEach(item => {
+    if (!uniqueMap.has(item.id)) {
+      uniqueMap.set(item.id, item);
+    }
+  });
+  st.act = Array.from(uniqueMap.values()).sort((a, b) => a.id - b.id);
+
   document.getElementById('bal').innerText = st.bal.toFixed(2);
   document.getElementById('earned').innerText = '$' + st.earned.toFixed(2);
   document.getElementById('acount').innerText = st.act.length;
@@ -559,8 +573,8 @@ function render() {
       const ok = (now - x.last) >= 86400000;
       aDiv.innerHTML += '<div class="inv-row"><div><strong style="font-size:13px">' + x.name + '</strong>' +
         '<div style="font-size:11px;color:var(--green)">+$' + x.daily + '/day</div></div>' +
-        '<button class="btn ' + (ok ? 'btn-s' : 'btn-d') + '" style="width:auto;padding:8px 12px" ' + (ok ? '' : 'disabled') +
-        ' onclick="claim(' + x.uid + ')">' + (ok ? 'Claim Profit' : 'Claimed ✓') + '</button></div>';
+        '<button translate="no" class="btn ' + (ok ? 'btn-s' : 'btn-d') + '" style="width:auto;padding:8px 12px;color:' + (ok ? '#000' : 'var(--green)') + ';border-color:' + (ok ? 'transparent' : 'rgba(14,203,129,0.4)') + '" ' + (ok ? '' : 'disabled') +
+        ' onclick="claim(' + x.uid + ')">' + (ok ? 'Claim Profit' : 'تم التفعيل ✓') + '</button></div>';
     });
   }
 
@@ -575,6 +589,7 @@ function render() {
     });
   }
 }
+
 
 checkAuth();
 render();

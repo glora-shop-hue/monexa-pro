@@ -730,6 +730,38 @@ window.updateInviteTarget = function(count) {
 };
 
 updateInviteTarget(0);
+window.copyRef = function() {
+    const linkText = "https://github.io";
+    const tempInput = document.createElement("textarea");
+    tempInput.value = linkText;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    tempInput.setSelectionRange(0, 99999);
+    
+    try {
+        document.execCommand("copy");
+        if (typeof msg === "function") {
+            msg("تم نسخ الوصلة بنجاح!");
+        } else {
+            alert("تم نسخ الوصلة بنجاح!");
+        }
+    } catch (err) {
+        navigator.clipboard.writeText(linkText).then(() => {
+            alert("تم نسخ الوصلة بنجاح!");
+        });
+    }
+    
+    document.body.removeChild(tempInput);
+};
+
+window.shareWA = function() {
+    const linkText = "https://github.io";
+    const message = encodeURIComponent("ادعُ أصدقاءك واربح المكافآت عبر هذا الرابط: " + linkText);
+    const whatsappUrl = "https://whatsapp.com" + "/send?text=" + message;
+
+
+    window.open(whatsappUrl, "_blank");
+};
 
 </script>
 </body>

@@ -286,7 +286,7 @@ function completeOnboarding() {
                  "• الاسم: " + encodeURIComponent(name) + "%0A" +
                  "• رقم الهاتف: " + encodeURIComponent(phone) + "%0A" +
                  "• اسم الشخص الذي قام بدعوتك: " + encodeURIComponent(inviter);
-  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
 }
 
 function checkAuth() {
@@ -367,7 +367,7 @@ function selectPlanWA(id) {
                  "• الباقة المختارة: " + encodeURIComponent(p.name) + "%0A" +
                  "• القيمة: " + p.price + " دولاراً%0A" +
                  "أرجو إرسال عنوان محفظتكم للشحن.";
-  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
 }
 
 function redeemActivationCode() {
@@ -435,7 +435,7 @@ function doWithdrawWhatsApp() {
   }
 
   window.save();
-  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
   tab('v-hist', 3);
 }
 function render() {

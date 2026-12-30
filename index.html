@@ -187,7 +187,7 @@ input:focus{border-color:var(--gold)}
         <div class="w-copy" id="ref-link" style="text-align:center;">https://github.io</div>
         <div class="grid2" style="margin-top:8px;">
             <button type="button" class="btn btn-d" style="padding:10px;" onclick="copyRef()">Copy Link</button>
-            <button type="button" class="btn btn-s" style="padding:10px;" onclick="shareWA()">Share via WhatsApp</button>
+            <button type="button" class="btn" onclick="shareTg()" style="background:linear-gradient(135deg,#24A1DE,#0088cc);color:#fff;font-size:12px;padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Share via Telegram</button>
         </div>
     </div>
 
@@ -196,22 +196,24 @@ input:focus{border-color:var(--gold)}
       <h3 style="margin:0">Active Investments</h3>
       <button class="btn btn-s" style="width:auto;padding:6px 12px;font-size:11px" onclick="openModal('code-modal')">🔑 Activate with Code</button>
     </div>
-    <div id="act-list"></div>
+    
+<div id="act-list"></div>
 
-    <h3>Investment Plans</h3>
-    <div id="plans-list"></div>
+<h3>Investment Plans</h3>
+<div id="plans-list"></div>
+</div>
+
+<div id="v-dep" class="view">
+  <div class="box" style="text-align:center">
+    <h3 style="margin-top:0;color:var(--gold)">Deposit via Telegram</h3>
+    <p style="font-size:13px;color:var(--mut)">Contact our official Telegram support to complete your deposit and receive your activation code.</p>
+    <button class="btn" onclick="openTg()" style="background:linear-gradient(135deg,#24A1DE,#0088cc);color:#fff;width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Contact Telegram Support</button>
   </div>
+</div>
 
-  <div id="v-dep" class="view">
-    <div class="box" style="text-align:center">
-      <h3 style="margin-top:0;color:var(--gold)">Direct Deposit via Administration</h3>
-      <p style="font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:18px">To protect your funds and ensure accurate network transfer, wallet addresses are provided directly by Administration via WhatsApp.</p>
-      <button class="btn btn-s" onclick="contactDepositWA()">Request Wallet Address on WhatsApp</button>
-    </div>
-  </div>
+<div id="v-with" class="view">
+  <div class="box">
 
-  <div id="v-with" class="view">
-    <div class="box">
       <h3 style="margin-top:0;color:var(--gold)">Withdraw Profits & Bonuses</h3>
           
       <div translate="no" style="background: rgba(255, 193, 7, 0.15); border: 1px solid #ffc107; color: #ffc107; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; text-align: center;">
@@ -274,7 +276,8 @@ input:focus{border-color:var(--gold)}
 </script>
 
 <script>
-const ADMIN_WA = "9647503538135";
+const ADMIN_TG = "Apoode2000";
+
 
 const SECRET_CODES = {
   // VIP 1 (رمزان مختلفان)
@@ -378,7 +381,8 @@ function completeOnboarding() {
                  "• الاسم: " + encodeURIComponent(name) + "%0A" +
                  "• رقم الهاتف: " + encodeURIComponent(phone) + "%0A" +
                  "• اسم الشخص الذي قام بدعوتك: " + encodeURIComponent(inviter);
-  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
+     window.open("https://" + "t.me/" + ADMIN_TG + "?text=" + waText, "_blank");
+ 
 }
 
 function checkAuth() {
@@ -448,7 +452,8 @@ function contactDepositWA() {
   const waText = "🟡 *طلب عنوان محفظة للإيداع*%0A" +
                  "• الاسم: " + encodeURIComponent(name) + "%0A" +
                  "أرجو إرسال عنوان محفظتكم للشحن.";
-  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+      window.open("https://" + "t.me/" + ADMIN_TG + "?text=" + waText, "_blank");
+
 }
 
 function selectPlanWA(id) {
@@ -459,7 +464,8 @@ function selectPlanWA(id) {
                  "• الباقة المختارة: " + encodeURIComponent(p.name) + "%0A" +
                  "• القيمة: " + p.price + " دولاراً%0A" +
                  "أرجو إرسال عنوان محفظتكم للشحن.";
-  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
+      window.open("https://" + "t.me/" + ADMIN_TG + "?text=" + waText, "_blank");
+
 }
 
 
@@ -814,6 +820,15 @@ window.addEventListener('DOMContentLoaded', () => {
   setInterval(autoClaimProfits, 60000);
 });
 
+function openTg() {
+  window.open("https://" + "t.me/" + ADMIN_TG, "_blank");
+}
+
+function shareTg() {
+  const link = document.getElementById('ref-link') ? document.getElementById('ref-link').value : window.location.href;
+  const text = encodeURIComponent("Join Volta PRO and start earning daily profits! Register using my link:");
+  window.open("https://" + "t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + text, "_blank");
+}
 
 
 </script>

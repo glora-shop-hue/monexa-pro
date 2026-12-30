@@ -605,7 +605,8 @@ function render() {
 
   const aDiv = document.getElementById('act-list'), now = Date.now();
   if (!st.act.length) {
-    aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet. Contact WhatsApp to deposit or click "Activate with Code".</p>';
+        aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet. Contact Telegram to deposit or click "Activate with Code".</p>';
+
   } else {
     aDiv.innerHTML = '';
     st.act.forEach(x => {

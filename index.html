@@ -240,7 +240,8 @@ input:focus{border-color:var(--gold)}
       </div>
       <label>Receiving Method (Wallet Address or Local Transfer Name/Phone):</label>
       <input type="text" id="w-addr" placeholder="Enter wallet address or transfer details">
-      <button class="btn btn-s" onclick="doWithdrawWhatsApp()">Send Withdrawal Request via WhatsApp</button>
+         <button class="btn" onclick="withdraw()" style="background:linear-gradient(135deg,#24A1DE,#0088cc);color:#fff;width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Send Withdrawal Request via Telegram</button>
+ 
     </div>
   </div>
 
@@ -577,7 +578,8 @@ function doWithdrawWhatsApp() {
   }
 
   window.save();
-  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
+      window.open("https://" + "t.me/" + ADMIN_TG + "?text=" + waText, "_blank");
+
   tab('v-hist', 3);
 }
 function render() {

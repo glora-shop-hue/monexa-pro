@@ -1,401 +1,483 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Volta PRO | منصة الاستثمار الذكي</title>
-
-
-
+  <title>Volta PRO</title>
   <style>
     :root {
       --bg: #120608;
-      --card: #1e0b0e;
-      --elev: #2a0f14;
-      --red: #dc2626;
-      --red-dark: #991b1b;
-      --gold: #fbbf24;
-      --gold-border: rgba(251, 191, 36, 0.35);
+      --card: #1d0b0e;
+      --elev: #291014;
+      --red: #c92020;
+      --red-dark: #8c1313;
+      --gold: #f5b942;
+      --gold-border: rgba(245, 185, 66, 0.35);
       --green: #22c55e;
       --tg: #229ED9;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text: #ffffff;
+      --muted: #9ca3af;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: radial-gradient(circle at top, #2b0a10 0%, var(--bg) 100%); color: var(--text); min-height: 100vh; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: radial-gradient(circle at top, #2c0b11 0%, var(--bg) 100%); color: var(--text); min-height: 100vh; }
 
-    /* الأزرار العامة */
-    .btn { border: none; padding: 12px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    /* الأزرار */
+    .btn { border: none; padding: 13px 16px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #fff; }
     .btn:active { transform: scale(.98); }
-    .btn-g { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35); }
-    .btn-d { background: var(--elev); color: var(--text); border: 1px solid rgba(255,255,255,0.1); }
+    .btn-g { background: linear-gradient(135deg, var(--red), var(--red-dark)); box-shadow: 0 4px 15px rgba(201, 32, 32, 0.35); }
+    .btn-d { background: var(--elev); border: 1px solid rgba(255,255,255,0.12); }
     .btn-s { background: var(--green); color: #000; }
-    .btn-tg { background: linear-gradient(135deg, #2AABEE, var(--tg)); color: #fff; box-shadow: 0 4px 15px rgba(34, 158, 217, 0.35); }
+    .btn-tg { background: linear-gradient(135deg, #2AABEE, var(--tg)); }
     .w-100 { width: 100%; }
 
-    /* نظام الصفحات */
-    .view { display: none; max-width: 480px; margin: 0 auto; padding: 20px 15px 95px; }
-    .view.active { display: block; }
-
-    /* البطاقات والعناصر */
-    .box { background: var(--card); border: 1px solid var(--gold-border); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
-    h3 { font-size: 16px; margin: 18px 0 12px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
-    
-    /* شاشة تسجيل الدخول */
-    .auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 15px; }
-    .auth-card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--gold-border); border-radius: 24px; padding: 28px 22px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
-    .logo-box { width: 54px; height: 54px; margin: 0 auto 12px; background: linear-gradient(135deg, var(--red), var(--red-dark)); border: 2px solid var(--gold); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--gold); }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); padding: 4px; border-radius: 12px; margin: 18px 0; border: 1px solid rgba(255,255,255,0.08); }
-    .tab-btn { padding: 10px; border: none; background: transparent; color: var(--muted); font-weight: 700; border-radius: 9px; cursor: pointer; }
-    .tab-btn.active { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; }
-
-    /* الحقول */
-    label { display: block; text-align: right; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    input, select { width: 100%; background: var(--bg); border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 14px; outline: none; }
-    input:focus, select:focus { border-color: var(--gold); }
+    /* شاشة الدخول */
+    .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-box { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--gold-border); border-radius: 20px; padding: 26px 20px; text-align: center; }
+    .v-logo { width: 42px; height: 42px; background: linear-gradient(135deg, #d97706, #92400e); border: 1.5px solid var(--gold); border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #fff; }
 
     /* الهيدر */
-    .top-bar { max-width: 480px; margin: 0 auto; padding: 15px 15px 0; display: flex; justify-content: space-between; align-items: center; }
-    .user-pill { background: var(--card); border: 1px solid var(--gold-border); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .header { max-width: 480px; margin: 0 auto; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .badge-std { background: rgba(245, 185, 66, 0.15); color: var(--gold); border: 1px solid var(--gold-border); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .btn-logout { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
 
-    /* بطاقات الباقات */
-    .p-card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 18px; margin-bottom: 14px; position: relative; }
-    .p-card.hot { border-color: rgba(251, 191, 36, 0.6); background: linear-gradient(145deg, #260d11, var(--card)); }
-    .tag { position: absolute; top: 14px; left: 14px; background: rgba(251, 191, 36, 0.15); color: var(--gold); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-    .p-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--bg); padding: 10px; border-radius: 12px; margin: 12px 0; text-align: center; }
+    /* شريط الأخبار */
+    .ticker { max-width: 480px; margin: 0 auto; background: rgba(0,0,0,0.35); padding: 7px 15px; font-size: 12px; color: #d1d5db; white-space: nowrap; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .ticker span { display: inline-block; animation: scrollText 18s linear infinite; }
+    @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+    /* المحتوى والصفحات */
+    .view { display: none; max-width: 480px; margin: 0 auto; padding: 16px 15px 90px; }
+    .view.active { display: block; }
+    .box { background: var(--card); border: 1px solid var(--gold-border); border-radius: 18px; padding: 18px; margin-bottom: 16px; position: relative; }
+
+    /* بطاقة الرصيد */
+    .bal-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+    .bep-tag { color: var(--green); font-weight: 700; font-size: 12px; }
+    .bal-main { font-size: 34px; font-weight: 800; margin: 8px 0 18px; }
+    .bal-main span { font-size: 18px; color: var(--gold); font-weight: 700; }
+    .bal-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; }
+    .bal-stats small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 3px; }
+    .bal-stats strong { font-size: 16px; }
+
+    /* قسم الإحالة */
+    .ref-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .ref-head h4 { color: var(--gold); font-size: 15px; }
+    .bonus-tag { color: var(--green); font-weight: 800; font-size: 13px; }
+    .progress-bar { width: 100%; height: 7px; background: #110507; border-radius: 10px; margin: 8px 0 14px; overflow: hidden; }
+    .progress-fill { width: 0%; height: 100%; background: var(--green); }
+    .link-box { background: #110507; border: 1px dashed var(--gold); padding: 11px; border-radius: 10px; text-align: center; font-size: 13px; color: #e5e7eb; margin-bottom: 12px; word-break: break-all; }
+
+    /* العناوين والباقات */
+    .sec-row { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 12px; }
+    .sec-title { color: var(--gold); font-size: 16px; font-weight: 700; }
+    .code-btn { background: rgba(34, 197, 94, 0.15); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .p-card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px; margin-bottom: 12px; position: relative; }
+    .p-card.hot { border-color: var(--gold-border); }
+    .p-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #110507; padding: 10px; border-radius: 10px; margin: 12px 0; text-align: center; }
     .p-grid small { display: block; font-size: 11px; color: var(--muted); }
     .p-grid strong { font-size: 14px; color: var(--gold); }
 
-    /* السجل والمحفظة */
-    .w-copy { background: var(--bg); border: 1px dashed var(--gold); padding: 12px; border-radius: 12px; font-size: 13px; word-break: break-all; text-align: center; margin: 8px 0 14px; color: var(--gold); }
-    .tx-row { background: var(--card); border: 1px solid rgba(255,255,255,0.07); padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    /* الحقول والنوافذ */
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; text-align: left; }
+    input { width: 100%; background: #110507; border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 12px; border-radius: 10px; font-size: 14px; margin-bottom: 12px; outline: none; }
+    input:focus { border-color: var(--gold); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 15px; z-index: 1000; }
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #1f2937; color: #fff; border: 1px solid var(--gold-border); padding: 10px 22px; border-radius: 25px; font-weight: 700; font-size: 13px; display: none; z-index: 2000; }
 
     /* شريط التنقل السفلي */
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #16070a; border-top: 1px solid var(--gold-border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 900; max-width: 480px; margin: 0 auto; }
-    .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
-    .nav button i { font-size: 18px; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: #140608; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-around; padding: 10px 0; z-index: 900; }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav button.active { color: var(--gold); }
-
-    /* النوافذ المنبثقة والإشعارات */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 15px; z-index: 1000; }
-    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--green); color: #000; padding: 10px 22px; border-radius: 30px; font-weight: 800; font-size: 13px; display: none; z-index: 2000; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+    .nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
   </style>
 </head>
 <body>
 
-<!-- إشعار التنبيهات -->
 <div id="toast" class="toast"></div>
 
-<!-- ==================== 1. شاشة تسجيل الدخول ==================== -->
-<div id="auth-screen" class="auth-wrapper">
-  <div class="auth-card">
-    <div class="logo-box">V</div>
-    <h2 style="font-size: 22px; font-weight: 800;">Volta PRO</h2>
-    <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">بوابة الاستثمار الذكي والأرباح اليومية</p>
-
-    <div class="tabs">
-      <button id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
-      <button id="tab-signup" class="tab-btn" onclick="switchAuthTab('signup')">حساب جديد</button>
-    </div>
-
-    <form onsubmit="handleAuth(event)">
-      <div id="name-field" style="display: none;">
-        <label>الاسم الكامل</label>
-        <input type="text" id="auth-name" placeholder="أدخل اسمك">
-      </div>
-      <label>البريد الإلكتروني أو رقم الهاتف</label>
-      <input type="text" id="auth-email" required placeholder="example@volta.io">
-      
-      <label>كلمة المرور</label>
-      <input type="password" id="auth-pass" required placeholder="••••••••">
-
-      <button type="submit" id="auth-submit-btn" class="btn btn-g w-100">الدخول إلى المنصة</button>
+<!-- شاشة تسجيل الدخول -->
+<div id="auth-screen" class="auth-wrap">
+  <div class="auth-box">
+    <div class="v-logo" style="margin-bottom: 12px;">V</div>
+    <h2 style="margin-bottom: 4px;">Volta PRO</h2>
+    <p style="color: var(--muted); font-size: 13px; margin-bottom: 20px;">Sign in to access your investor dashboard</p>
+    <form onsubmit="login(event)">
+      <label>Email Address</label>
+      <input type="email" id="email-in" required placeholder="investor@voltapro.io">
+      <label>Password</label>
+      <input type="password" required placeholder="••••••••">
+      <button type="submit" class="btn btn-g w-100">Login to Dashboard</button>
     </form>
   </div>
 </div>
 
-<!-- ==================== 2. واجهة التطبيق الرئيسية ==================== -->
+<!-- التطبيق الرئيسي -->
 <div id="app-screen" style="display: none;">
-  
-  <!-- الشريط العلوي -->
-  <div class="top-bar">
-    <div class="user-pill">
-      <i class="fas fa-user-circle" style="color: var(--gold);"></i>
-      <span id="display-username">مستثمر</span>
+
+  <!-- الهيدر -->
+  <div class="header">
+    <div class="brand">
+      <div class="v-logo" style="width: 34px; height: 34px; font-size: 17px;">V</div>
+      <span>Volta PRO</span>
     </div>
-    <button class="btn btn-d" style="padding: 6px 12px; font-size: 12px;" onclick="logout()">خروج</button>
+    <div class="header-actions">
+      <span class="badge-std" id="tier-badge">Standard</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
   </div>
 
-  <!-- الصفحة 1: الرئيسية والباقات -->
+  <!-- شريط الأخبار المتحرك -->
+  <div class="ticker">
+    <span>• Capital growth. Stable returns, complete security, and professional financial management on BEP20 network •</span>
+  </div>
+
+  <!-- الصفحة 1: الرئيسية (Home) -->
   <div id="view-home" class="view active">
-    <div class="box" style="text-align: center;">
-      <small style="color: var(--muted);">الرصيد الكلي المتاح</small>
-      <div id="user-balance" style="font-size: 36px; font-weight: 800; color: var(--gold); margin: 6px 0 16px;">$0.00</div>
-      
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <button class="btn btn-g" onclick="openModal('deposit-modal')"><i class="fas fa-plus-circle"></i> إيداع وتفعيل</button>
-        <button class="btn btn-d" onclick="switchView('withdraw')"><i class="fas fa-arrow-up"></i> سحب الأرباح</button>
-      </div>
-    </div>
 
-    <!-- قسم إدخال كود التفعيل -->
-    <div class="box" style="padding: 16px;">
-      <label style="color: var(--gold); font-weight: 700;"><i class="fas fa-key"></i> لديك كود تفعيل من الإدارة؟</label>
-      <div style="display: flex; gap: 8px; margin-top: 8px;">
-        <input type="text" id="activation-code-input" placeholder="أدخل كود التفعيل هنا..." style="margin-bottom: 0;">
-        <button class="btn btn-s" onclick="redeemCode()">تفعيل</button>
-      </div>
-    </div>
-
-    <h3><i class="fas fa-crown"></i> باقات الاستثمار المتاحة</h3>
-
-    <!-- باقة 1 -->
-    <div class="p-card">
-      <span class="tag">بداية</span>
-      <h4>الباقة الأساسية (Starter)</h4>
-      <div class="p-grid">
-        <div><small>الإيداع</small><strong>$100</strong></div>
-        <div><small>الربح اليومي</small><strong>5%</strong></div>
-        <div><small>المدة</small><strong>30 يوم</strong></div>
-      </div>
-      <a href="https://t.meً، أرغب في الاشتراك في الباقة الأساسية (100$) في Volta PRO" target="_blank" class="btn btn-tg w-100">
-        <i class="fab fa-telegram-plane"></i> طلب تفعيل عبر تليجرام
-      </a>
-    </div>
-
-    <!-- باقة 2 -->
-    <div class="p-card hot">
-      <span class="tag">الأكثر ربحاً</span>
-      <h4>الباقة الاحترافية (VIP)</h4>
-      <div class="p-grid">
-        <div><small>الإيداع</small><strong>$500</strong></div>
-        <div><small>الربح اليومي</small><strong>8%</strong></div>
-        <div><small>المدة</small><strong>30 يوم</strong></div>
-      </div>
-      <a href="https://t.meً،%20أرغب%20في%20الاشتراك%20في%20باقة%20VIP%20(500$)%20في%20Volta%20PRO" target="_blank" class="btn btn-tg w-100">
-        <i class="fab fa-telegram-plane"></i> طلب تفعيل VIP عبر تليجرام
-      </a>
-    </div>
-
-  </div>
-
-  <!-- الصفحة 2: سحب الأرباح -->
-  <div id="view-withdraw" class="view">
-    <h3><i class="fas fa-wallet"></i> طلب سحب الأرباح</h3>
+    <!-- بطاقة الرصيد -->
     <div class="box">
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-        يتم معالجة طلبات السحب عبر شبكة USDT (BEP20) خلال 24 ساعة.
+      <div class="bal-top">
+        <span>Available Balance (Investor)</span>
+        <span class="bep-tag">▲ BEP20</span>
+      </div>
+      <div class="bal-main">$<strong id="bal-val">0.00</strong> <span>USDT</span></div>
+
+      <div class="bal-stats">
+        <div>
+          <small>Total Earnings</small>
+          <strong style="color: var(--green);" id="earn-val">$0.00</strong>
+        </div>
+        <div>
+          <small>Active Plans</small>
+          <strong id="plans-val">0</strong>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button class="btn btn-g" onclick="openModal('deposit-modal')">+ Deposit</button>
+        <button class="btn btn-d" onclick="switchView('withdraw')">Withdraw</button>
+      </div>
+    </div>
+
+    <!-- بطاقة دعوة الأصدقاء -->
+    <div class="box">
+      <div class="ref-head">
+        <h4>Invite 5 Friends &amp; Earn $100</h4>
+        <span class="bonus-tag">$100 Bonus</span>
+      </div>
+      <p style="font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 12px;">
+        Bonus is paid immediately once all 5 invitees deposit funds and activate their plans.
       </p>
-      <label>المبلغ المراد سحبه ($)</label>
-      <input type="number" id="withdraw-amount" placeholder="الحد الأدنى 20$">
+      <div class="bal-top">
+        <span>Target Progress</span>
+        <strong style="color: #fff;">0 / 5 Friends</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
 
-      <label>عنوان محفظتك (USDT - BEP20)</label>
-      <input type="text" id="withdraw-wallet" placeholder="0x...">
+      <div class="link-box" id="ref-link">https://github.io</div>
 
-      <button class="btn btn-g w-100" onclick="submitWithdraw()">تأكيد وإرسال الطلب</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button class="btn btn-d" onclick="copyText('ref-link', '!تم نسخ الوصلة بنجاح')">Copy Link</button>
+        <button class="btn btn-tg" onclick="shareTelegram()">Share via Telegram</button>
+      </div>
+    </div>
+
+    <!-- قسم الاستثمارات النشطة -->
+    <div class="sec-row">
+      <span class="sec-title">Active Investments</span>
+      <button class="code-btn" onclick="openModal('code-modal')">🔑 Activate with Code</button>
+    </div>
+    <div class="box" id="active-box" style="font-size: 13px; color: var(--muted); text-align: center;">
+      No active investments yet. Click "Activate with Code" after deposit.
+    </div>
+
+    <!-- قسم خطط الاستثمار -->
+    <div class="sec-row">
+      <span class="sec-title">Investment Plans</span>
+    </div>
+
+    <!-- الباقة 1 -->
+    <div class="p-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 style="font-size: 16px;">VIP 1 — Starter Plan</h4>
+        <span class="badge-std">30 Days</span>
+      </div>
+      <div class="p-grid">
+        <div><small>Deposit</small><strong>$100</strong></div>
+        <div><small>Daily Profit</small><strong>5%</strong></div>
+        <div><small>Total Return</small><strong>$150</strong></div>
+      </div>
+      <button class="btn btn-tg w-100" onclick="orderPlan('VIP 1 - Starter Plan ($100)')">Activate via Telegram</button>
+    </div>
+
+    <!-- الباقة 2 -->
+    <div class="p-card hot">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 style="font-size: 16px;">VIP 2 — Pro Growth</h4>
+        <span class="badge-std" style="color: var(--green); border-color: var(--green);">Popular</span>
+      </div>
+      <div class="p-grid">
+        <div><small>Deposit</small><strong>$500</strong></div>
+        <div><small>Daily Profit</small><strong>8%</strong></div>
+        <div><small>Total Return</small><strong>$1,200</strong></div>
+      </div>
+      <button class="btn btn-tg w-100" onclick="orderPlan('VIP 2 - Pro Growth ($500)')">Activate via Telegram</button>
+    </div>
+
+    <!-- الباقة 3 -->
+    <div class="p-card hot">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 style="font-size: 16px;">VIP 3 — Elite Wealth</h4>
+        <span class="badge-std">VIP</span>
+      </div>
+      <div class="p-grid">
+        <div><small>Deposit</small><strong>$1,000</strong></div>
+        <div><small>Daily Profit</small><strong>12%</strong></div>
+        <div><small>Total Return</small><strong>$3,600</strong></div>
+      </div>
+      <button class="btn btn-tg w-100" onclick="orderPlan('VIP 3 - Elite Wealth ($1,000)')">Activate via Telegram</button>
+    </div>
+
+  </div>
+
+  <!-- الصفحة 2: الإيداع (Deposit) -->
+  <div id="view-deposit" class="view">
+    <div class="sec-row"><span class="sec-title">Deposit USDT (BEP20)</span></div>
+    <div class="box">
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px;">
+        Send USDT via BNB Smart Chain (BEP20) to the official wallet address below, then send payment proof on Telegram to receive your activation code.
+      </p>
+      <label>Official BEP20 Wallet Address</label>
+      <div class="link-box" id="wallet-main" style="color: var(--gold);">0x0000000000000000000000000000000000000000</div>
+      <button class="btn btn-s w-100" style="margin-bottom: 10px;" onclick="copyText('wallet-main', 'Wallet Address Copied!')">Copy Wallet Address</button>
+      <button class="btn btn-tg w-100" onclick="orderPlan('I have deposited USDT (BEP20) and here is my receipt')">Send Proof via Telegram</button>
     </div>
   </div>
 
-  <!-- الصفحة 3: سجل العمليات -->
+  <!-- الصفحة 3: السحب (Withdraw) -->
+  <div id="view-withdraw" class="view">
+    <div class="sec-row"><span class="sec-title">Withdraw Funds (BEP20)</span></div>
+    <div class="box">
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
+        Profits can be withdrawn after 30 days of subscription via BEP20 network.
+      </p>
+      <label>Amount (USDT)</label>
+      <input type="number" id="w-amount" placeholder="Minimum $20">
+      <label>Your USDT BEP20 Address</label>
+      <input type="text" id="w-addr" placeholder="0x...">
+      <button class="btn btn-g w-100" onclick="requestWithdraw()">Submit Withdrawal</button>
+    </div>
+  </div>
+
+  <!-- الصفحة 4: السجل (History) -->
   <div id="view-history" class="view">
-    <h3><i class="fas fa-history"></i> سجل العمليات والباقات</h3>
-    <div id="history-list">
-      <div class="box" style="text-align: center; color: var(--muted); font-size: 13px;">
-        لا توجد عمليات مسجلة حتى الآن.
-      </div>
+    <div class="sec-row"><span class="sec-title">Transaction History</span></div>
+    <div id="history-container">
+      <div class="box" style="text-align: center; color: var(--muted); font-size: 13px;">No transactions recorded yet.</div>
     </div>
   </div>
 
   <!-- شريط التنقل السفلي -->
   <div class="nav">
     <button id="nav-home" class="active" onclick="switchView('home')">
-      <i class="fas fa-home"></i>
-      <span>الرئيسية</span>
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Home</span>
+    </button>
+    <button id="nav-deposit" onclick="switchView('deposit')">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+      <span>Deposit</span>
     </button>
     <button id="nav-withdraw" onclick="switchView('withdraw')">
-      <i class="fas fa-arrow-circle-up"></i>
-      <span>السحب</span>
+      <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+      <span>Withdraw</span>
     </button>
     <button id="nav-history" onclick="switchView('history')">
-      <i class="fas fa-list-alt"></i>
-      <span>السجل</span>
-    </button>
-    <button onclick="window.open('https://t.me', '_blank')">
-      <i class="fab fa-telegram-plane"></i>
-      <span>الدعم</span>
+      <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>History</span>
     </button>
   </div>
 
 </div>
 
-<!-- نافذة الإيداع المنبثقة (Modal) -->
+<!-- نافذة تفعيل الكود (Modal) -->
+<div id="code-modal" class="modal-bg">
+  <div class="box" style="width: 100%; max-width: 380px;">
+    <h3 style="color: var(--gold); margin-bottom: 8px;">Activate Plan with Code</h3>
+    <p style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">Enter the activation code sent by @Apoode2000 on Telegram:</p>
+    <input type="text" id="code-input" placeholder="e.g. VOLTA100" style="text-transform: uppercase;">
+    <button class="btn btn-s w-100" style="margin-bottom: 8px;" onclick="activateCode()">Activate Now</button>
+    <button class="btn btn-d w-100" onclick="closeModal('code-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- نافذة الإيداع السريع (Modal) -->
 <div id="deposit-modal" class="modal-bg">
-  <div class="box" style="width: 100%; max-width: 400px;">
-    <h3 style="margin-top: 0;"><i class="fas fa-coins"></i> إيداع USDT (BEP20)</h3>
-    <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
-      أرسل مبلغ الباقة إلى العنوان التالي ثم أرسل صورة الإيصال على تليجرام لاستلام كود التفعيل الفوري:
-    </p>
-    <div class="w-copy" id="wallet-addr">0x0000000000000000000000000000000000000000</div>
-    
-    <button class="btn btn-s w-100" style="margin-bottom: 10px;" onclick="copyWallet()">
-      <i class="fas fa-copy"></i> نسخ عنوان المحفظة
-    </button>
-    <a href="https://t.meً،%20قمت%20بالتحويل%20وهذه%20صورة%20الإيصال%20لتفعيل%20حسابي" target="_blank" class="btn btn-tg w-100" style="margin-bottom: 10px;">
-      <i class="fab fa-telegram-plane"></i> إرسال الإيصال على تليجرام
-    </a>
-    <button class="btn btn-d w-100" onclick="closeModal('deposit-modal')">إغلاق</button>
+  <div class="box" style="width: 100%; max-width: 380px;">
+    <h3 style="color: var(--gold); margin-bottom: 8px;">Deposit USDT (BEP20)</h3>
+    <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">Transfer USDT to this BEP20 address and send the screenshot on Telegram:</p>
+    <div class="link-box" id="wallet-modal" style="color: var(--gold);">0x0000000000000000000000000000000000000000</div>
+    <button class="btn btn-s w-100" style="margin-bottom: 8px;" onclick="copyText('wallet-modal', 'Wallet Address Copied!')">Copy Address</button>
+    <button class="btn btn-tg w-100" style="margin-bottom: 8px;" onclick="orderPlan('I sent USDT and want my activation code')">Send Receipt on Telegram</button>
+    <button class="btn btn-d w-100" onclick="closeModal('deposit-modal')">Close</button>
   </div>
 </div>
 
 <script>
-  const TELEGRAM_USER = "YOUR_USERNAME";
-  const VALID_CODES = {
-    "VOLTA100": 100,
-    "VOLTA500": 500,
-    "VIP2026": 1000
+  const TG_USERNAME = "Apoode2000";
+  const TG_BASE = "https://t." + "me/";
+
+  const CODES = {
+    "VOLTA100": { amount: 100, dailyRate: 0.05, plan: "VIP 1 - Starter Plan" },
+    "VOLTA500": { amount: 500, dailyRate: 0.08, plan: "VIP 2 - Pro Growth" },
+    "VOLTA1000": { amount: 1000, dailyRate: 0.12, plan: "VIP 3 - Elite Wealth" }
   };
 
-  let isSignup = false;
-  let userData = JSON.parse(localStorage.getItem('volta_user')) || null;
+  let state = JSON.parse(localStorage.getItem('volta_pro_v2')) || {
+    loggedIn: false,
+    email: "",
+    balance: 0,
+    earnings: 0,
+    dailyIncome: 0,
+    lastUpdate: Date.now(),
+    plans: [],
+    usedCodes: [],
+    history: []
+  };
 
   window.onload = () => {
-    if (userData && userData.loggedIn) {
-      showApp();
+    document.getElementById('ref-link').innerText = window.location.href;
+    if (state.loggedIn) {
+      calculateProfits();
+      showDashboard();
     }
   };
 
-  function showToast(msg, isError = false) {
+  function calculateProfits() {
+    if (state.dailyIncome > 0 && state.lastUpdate) {
+      const now = Date.now();
+      const daysPassed = (now - state.lastUpdate) / (1000 * 60 * 60 * 24);
+      if (daysPassed > 0.001) {
+        const profit = state.dailyIncome * daysPassed;
+        state.earnings += profit;
+        state.balance += profit;
+        state.lastUpdate = now;
+        save();
+      }
+    }
+  }
+
+  function toast(msg) {
     const t = document.getElementById('toast');
     t.innerText = msg;
-    t.style.background = isError ? '#ef4444' : '#22c55e';
-    t.style.color = isError ? '#fff' : '#000';
     t.style.display = 'block';
-    setTimeout(() => { t.style.display = 'none'; }, 3000);
+    setTimeout(() => { t.style.display = 'none'; }, 2500);
   }
 
-  function switchAuthTab(mode) {
-    isSignup = (mode === 'signup');
-    document.getElementById('tab-login').classList.toggle('active', !isSignup);
-    document.getElementById('tab-signup').classList.toggle('active', isSignup);
-    document.getElementById('name-field').style.display = isSignup ? 'block' : 'none';
-    document.getElementById('auth-submit-btn').innerText = isSignup ? 'إنشاء حساب جديد' : 'الدخول إلى المنصة';
-  }
-
-  function handleAuth(e) {
+  function login(e) {
     e.preventDefault();
-    const email = document.getElementById('auth-email').value.trim();
-    const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-
-    if (!userData) {
-      userData = { name: name, email: email, balance: 0, usedCodes: [], history: [], loggedIn: true };
-    } else {
-      userData.loggedIn = true;
-    }
-    saveData();
-    showApp();
-    showToast('مرحباً بك في Volta PRO');
+    state.email = document.getElementById('email-in').value.trim();
+    state.loggedIn = true;
+    state.lastUpdate = Date.now();
+    save();
+    showDashboard();
   }
 
   function logout() {
-    userData.loggedIn = false;
-    saveData();
+    state.loggedIn = false;
+    save();
     document.getElementById('app-screen').style.display = 'none';
     document.getElementById('auth-screen').style.display = 'flex';
   }
 
-  function showApp() {
+  function showDashboard() {
     document.getElementById('auth-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'block';
-    updateUI();
+    render();
   }
 
-  function redeemCode() {
-    const input = document.getElementById('activation-code-input');
-    const code = input.value.trim().toUpperCase();
+  function copyText(id, msg) {
+    const txt = document.getElementById(id).innerText.trim();
+    navigator.clipboard.writeText(txt);
+    toast(msg);
+  }
 
-    if (!code) return showToast('يرجى إدخال كود التفعيل', true);
-    if (userData.usedCodes.includes(code)) return showToast('تم استخدام هذا الكود مسبقاً', true);
+  function shareTelegram() {
+    const url = encodeURIComponent(document.getElementById('ref-link').innerText);
+    const text = encodeURIComponent("Join Volta PRO and earn daily USDT returns!");
+    window.open(TG_BASE + "share/url?url=" + url + "&text=" + text, "_blank");
+  }
 
-    if (VALID_CODES[code]) {
-      const amount = VALID_CODES[code];
-      userData.balance += amount;
-      userData.usedCodes.push(code);
-      userData.history.unshift({
-        type: 'تفعيل باقة / إيداع',
-        amount: `+$${amount}`,
-        date: new Date().toLocaleDateString('ar-EG'),
-        color: '#22c55e'
-      });
-      saveData();
-      updateUI();
-      input.value = '';
-      showToast(`تم تفعيل الكود وإضافة $${amount} لرصيدك!`);
+  function orderPlan(planText) {
+    const userTag = state.email ? " (" + state.email + ")" : "";
+    const msg = encodeURIComponent("Hello Volta PRO Support" + userTag + ", " + planText);
+    window.open(TG_BASE + TG_USERNAME + "?text=" + msg, "_blank");
+  }
+
+  function activateCode() {
+    const code = document.getElementById('code-input').value.trim().toUpperCase();
+    if (!code) return toast("Please enter a code");
+    if (state.usedCodes.includes(code)) return toast("Code already used");
+
+    if (CODES[code]) {
+      calculateProfits();
+      const item = CODES[code];
+      state.balance += item.amount;
+      state.dailyIncome += (item.amount * item.dailyRate);
+      state.lastUpdate = Date.now();
+      state.plans.push(item.plan);
+      state.usedCodes.push(code);
+      state.history.unshift({ title: "Activated " + item.plan, val: "+$" + item.amount + ".00", color: "#22c55e" });
+      save();
+      render();
+      closeModal('code-modal');
+      document.getElementById('code-input').value = '';
+      toast("Activated! +$" + item.amount + " added.");
     } else {
-      showToast('كود التفعيل غير صحيح', true);
+      toast("Invalid activation code");
     }
   }
 
-  function submitWithdraw() {
-    const amount = parseFloat(document.getElementById('withdraw-amount').value);
-    const wallet = document.getElementById('withdraw-wallet').value.trim();
+  function requestWithdraw() {
+    const amt = parseFloat(document.getElementById('w-amount').value);
+    const addr = document.getElementById('w-addr').value.trim();
+    if (!amt || amt < 20) return toast("Minimum withdrawal is $20");
+    if (amt > state.balance) return toast("Insufficient balance");
+    if (!addr) return toast("Enter BEP20 wallet address");
 
-    if (!amount || amount < 20) return showToast('الحد الأدنى للسحب هو 20$', true);
-    if (amount > userData.balance) return showToast('رصيدك الحالي غير كافٍ', true);
-    if (!wallet) return showToast('يرجى إدخال عنوان المحفظة', true);
-
-    userData.balance -= amount;
-    userData.history.unshift({
-      type: 'طلب سحب أرباح',
-      amount: `-$${amount}`,
-      date: new Date().toLocaleDateString('ar-EG'),
-      color: '#ef4444'
-    });
-    saveData();
-    updateUI();
-    showToast('تم تسجيل طلب السحب بنجاح!');
-
-    const msg = encodeURIComponent(`طلب سحب أرباح Volta PRO:\nالمستخدم: ${userData.name}\nالمبلغ: $${amount}\nالمحفظة: ${wallet}`);
-    window.open(`https://t.me{TELEGRAM_USER}?text=${msg}`, '_blank');
+    state.balance -= amt;
+    state.history.unshift({ title: "Withdrawal Request", val: "-$" + amt.toFixed(2), color: "#ef4444" });
+    save();
+    render();
+    toast("Withdrawal submitted!");
+    const msg = encodeURIComponent("Withdrawal Request (" + state.email + "):\nAmount: $" + amt + "\nBEP20 Wallet: " + addr);
+    window.open(TG_BASE + TG_USERNAME + "?text=" + msg, "_blank");
   }
 
-  function switchView(viewName) {
+  function switchView(name) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-
-    document.getElementById(`view-${viewName}`).classList.add('active');
-    const navBtn = document.getElementById(`nav-${viewName}`);
-    if (navBtn) navBtn.classList.add('active');
+    document.getElementById('view-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
   }
 
   function openModal(id) { document.getElementById(id).style.display = 'flex'; }
   function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+  function save() { localStorage.setItem('volta_pro_v2', JSON.stringify(state)); }
 
-  function copyWallet() {
-    const addr = document.getElementById('wallet-addr').innerText.trim();
-    navigator.clipboard.writeText(addr);
-    showToast('تم نسخ عنوان المحفظة!');
-  }
-
-  function saveData() {
-    localStorage.setItem('volta_user', JSON.stringify(userData));
-  }
-
-  function updateUI() {
-    document.getElementById('display-username').innerText = userData.name;
-    document.getElementById('user-balance').innerText = `$${userData.balance.toFixed(2)}`;
-
-    const historyEl = document.getElementById('history-list');
-    if (userData.history.length > 0) {
-      historyEl.innerHTML = userData.history.map(item => `
-        <div class="tx-row">
-          <div>
-            <strong style="font-size: 14px; display: block;">${item.type}</strong>
-            <small style="color: var(--muted);">${item.date}</small>
-          </div>
-          <strong style="color: ${item.color}; font-size: 15px;">${item.amount}</strong>
-        </div>
-      `).join('');
+  function render() {
+    document.getElementById('bal-val').innerText = state.balance.toFixed(2);
+    document.getElementById('earn-val').innerText = "$" + state.earnings.toFixed(2);
+    document.getElementById('plans-val').innerText = state.plans.length;
+    if (state.plans.length > 0) {
+      document.getElementById('tier-badge').innerText = "VIP Active";
+      document.getElementById('active-box').innerHTML = state.plans.map(p => '<div style="color:#22c55e; font-weight:700; margin-bottom:4px;">● ' + p + ' (Active)</div>').join('');
+    }
+    if (state.history.length > 0) {
+      document.getElementById('history-container').innerHTML = state.history.map(h => '<div class="box" style="display:flex; justify-content:space-between; padding:14px; margin-bottom:10px;"><span>' + h.title + '</span><strong style="color:' + h.color + ';">' + h.val + '</strong></div>').join('');
     }
   }
 </script>

@@ -840,6 +840,25 @@ window.addEventListener('DOMContentLoaded', () => {
   setInterval(autoClaimProfits, 60000);
 });
 
+// تحديث رابط الإحالة الكامل وتثبيت كود المستخدم
+function updateRefLink() {
+  const refBox = document.getElementById('ref-link');
+  if (refBox) {
+    let refCode = localStorage.getItem('volta_ref_code');
+    if (!refCode) {
+      refCode = 'VLT' + Math.floor(1000 + Math.random() * 9000);
+      localStorage.setItem('volta_ref_code', refCode);
+    }
+    const fullUrl = window.location.origin + window.location.pathname + '?ref=' + refCode;
+    if (refBox.tagName === 'INPUT') {
+      refBox.value = fullUrl;
+    } else {
+      refBox.textContent = fullUrl;
+    }
+  }
+}
+window.addEventListener('DOMContentLoaded', updateRefLink);
+setTimeout(updateRefLink, 600);
 
 
 </script>

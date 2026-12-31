@@ -187,7 +187,8 @@ input:focus{border-color:var(--gold)}
         <div class="w-copy" id="ref-link" style="text-align:center;">https://github.io</div>
         <div class="grid2" style="margin-top:8px;">
             <button type="button" class="btn btn-d" style="padding:10px;" onclick="copyRef()">Copy Link</button>
-            <button type="button" class="btn btn-s" style="padding:10px;" onclick="shareWA()">Share via Telegram</button>
+            <button type="button" class="btn btn-s" style="padding:10px;" onclick="if(navigator.share){navigator.share({title:'Volta PRO',text:'Join Volta PRO and start earning! Use my invite link:',url:document.getElementById('ref-link').innerText.trim()})}else{copyRef()}">Share Invite Link</button>
+
         </div>
     </div>
 

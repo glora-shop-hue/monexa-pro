@@ -94,14 +94,14 @@ input:focus{border-color:var(--gold)}
 <div id="wa-onboarding" class="modal-bg">
   <div class="auth-box" style="border-color:var(--gold)">
     <h3 style="text-align:center;margin-top:0;font-size:18px">Complete Investor Profile</h3>
-    <p style="text-align:center;font-size:12px;color:var(--mut);margin-bottom:16px">Enter your WhatsApp details to connect with Administration & unlock plans</p>
+    <p style="text-align:center;font-size:12px;color:var(--mut);margin-bottom:16px">Enter your Telegram details to connect with Administration & unlock plans</p>
     <label>Full Name *</label>
     <input type="text" id="onb-name" placeholder="Your full name">
-    <label>WhatsApp Number *</label>
+    <label>Telegram Number *</label>
     <input type="tel" id="onb-phone" placeholder="e.g. +9639XXXXXXXX">
     <label>Name of the person who invited you (Optional)</label>
     <input type="text" id="onb-inviter" placeholder="Inviter's full name">
-    <button class="btn btn-s" onclick="completeOnboarding()">Confirm & Send to WhatsApp</button>
+    <button class="btn btn-s" onclick="completeOnboarding()">Confirm & Send to Telegram</button>
   </div>
 </div>
 
@@ -111,7 +111,7 @@ input:focus{border-color:var(--gold)}
       <h3 style="margin:0;color:var(--green)">Activate Plan with Code</h3>
       <span onclick="closeModal('code-modal')" style="cursor:pointer;font-size:20px;color:var(--mut)">&times;</span>
     </div>
-    <p style="font-size:12px;color:var(--mut);margin-bottom:14px">Enter the activation code sent to you by Administration on WhatsApp after deposit:</p>
+    <p style="font-size:12px;color:var(--mut);margin-bottom:14px">Enter the activation code sent to you by Administration on Telegram after deposit:</p>
     <input type="text" id="act-code-input" placeholder="" style="text-transform:uppercase;text-align:center;font-weight:bold;letter-spacing:2px">
     <button class="btn btn-s" onclick="redeemActivationCode()">Activate Plan Now</button>
   </div>
@@ -187,7 +187,7 @@ input:focus{border-color:var(--gold)}
         <div class="w-copy" id="ref-link" style="text-align:center;">https://github.io</div>
         <div class="grid2" style="margin-top:8px;">
             <button type="button" class="btn btn-d" style="padding:10px;" onclick="copyRef()">Copy Link</button>
-            <button type="button" class="btn btn-s" style="padding:10px;" onclick="shareWA()">Share via WhatsApp</button>
+            <button type="button" class="btn btn-s" style="padding:10px;" onclick="shareWA()">Share via Telegram</button>
         </div>
     </div>
 
@@ -205,8 +205,8 @@ input:focus{border-color:var(--gold)}
   <div id="v-dep" class="view">
     <div class="box" style="text-align:center">
       <h3 style="margin-top:0;color:var(--gold)">Direct Deposit via Administration</h3>
-      <p style="font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:18px">To protect your funds and ensure accurate network transfer, wallet addresses are provided directly by Administration via WhatsApp.</p>
-      <button class="btn btn-s" onclick="contactDepositWA()">Request Wallet Address on WhatsApp</button>
+      <p style="font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:18px">To protect your funds and ensure accurate network transfer, wallet addresses are provided directly by Administration via Telegram.</p>
+      <button class="btn btn-s" onclick="contactDepositWA()">Request Wallet Address on Telegram</button>
     </div>
   </div>
 
@@ -238,7 +238,7 @@ input:focus{border-color:var(--gold)}
       </div>
       <label>Receiving Method (Wallet Address or Local Transfer Name/Phone):</label>
       <input type="text" id="w-addr" placeholder="Enter wallet address or transfer details">
-      <button class="btn btn-s" onclick="doWithdrawWhatsApp()">Send Withdrawal Request via WhatsApp</button>
+      <button class="btn btn-s" onclick="doWithdrawTelegram()">Send Withdrawal Request via Telegram</button>
     </div>
   </div>
 
@@ -364,7 +364,7 @@ function completeOnboarding() {
   const inviter = document.getElementById('onb-inviter').value.trim() || "None";
 
   if (name.length < 2) return msg('Please enter your full name');
-  if (phone.length < 6) return msg('Please enter a valid WhatsApp number');
+  if (phone.length < 6) return msg('Please enter a valid Telegram number');
 
   st.fullName = name;
   st.waPhone = phone;
@@ -378,7 +378,7 @@ function completeOnboarding() {
                  "• الاسم: " + encodeURIComponent(name) + "%0A" +
                  "• رقم الهاتف: " + encodeURIComponent(phone) + "%0A" +
                  "• اسم الشخص الذي قام بدعوتك: " + encodeURIComponent(inviter);
-  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://t.me/Apoode2000/" + ADMIN_WA + "?text=" + waText, "_blank");
 }
 
 function checkAuth() {
@@ -448,7 +448,7 @@ function contactDepositWA() {
   const waText = "🟡 *طلب عنوان محفظة للإيداع*%0A" +
                  "• الاسم: " + encodeURIComponent(name) + "%0A" +
                  "أرجو إرسال عنوان محفظتكم للشحن.";
-  window.open("https://wa.me" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://t.me/Apoode2000" + ADMIN_WA + "?text=" + waText, "_blank");
 }
 
 function selectPlanWA(id) {
@@ -459,7 +459,7 @@ function selectPlanWA(id) {
                  "• الباقة المختارة: " + encodeURIComponent(p.name) + "%0A" +
                  "• القيمة: " + p.price + " دولاراً%0A" +
                  "أرجو إرسال عنوان محفظتكم للشحن.";
-  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://t.me/Apoode2000/" + ADMIN_WA + "?text=" + waText, "_blank");
 }
 
 
@@ -543,7 +543,7 @@ function toggleWithdrawFields() {
   }
 }
 
-function doWithdrawWhatsApp() {
+function doWithdrawTelegram() {
   const type = document.getElementById('w-type').value;
   const name = document.getElementById('w-name').value.trim();
   const addr = document.getElementById('w-addr').value.trim();
@@ -571,7 +571,7 @@ function doWithdrawWhatsApp() {
   }
 
   window.save();
-  window.open("https://wa.me/" + ADMIN_WA + "?text=" + waText, "_blank");
+  window.open("https://t.me/Apoode2000/" + ADMIN_WA + "?text=" + waText, "_blank");
   tab('v-hist', 3);
 }
 function render() {
@@ -599,7 +599,7 @@ function render() {
 
   const aDiv = document.getElementById('act-list'), now = Date.now();
   if (!st.act.length) {
-    aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet. Contact WhatsApp to deposit or click "Activate with Code".</p>';
+    aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet. Contact Telegram to deposit or click "Activate with Code".</p>';
   } else {
     aDiv.innerHTML = '';
     st.act.forEach(x => {
@@ -776,7 +776,7 @@ window.copyRef = function() {
 window.shareWA = function() {
   const linkText = window.location.href;
   const message = encodeURIComponent("هذا الرابط: " + linkText);
-  const whatsappUrl = "https://wa.me/?text=" + message;
+  const whatsappUrl = "https://t.me/Apoode2000/?text=" + message;
   window.open(whatsappUrl, "_blank");
 };
 

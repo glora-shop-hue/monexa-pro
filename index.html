@@ -159,7 +159,7 @@ input:focus{border-color:var(--gold)}
         <div><small>Active Plans</small><strong id="acount" style="color:#fff">0</strong></div>
       </div>
       <div class="grid2">
-        <button class="btn btn-g" onclick="tab('v-dep',1)">+ Deposit</button>
+        <button class="btn btn-g" onclick="tab('v-dep',1)">+ How to use</button>
         <button class="btn btn-d" onclick="tab('v-with',2)">Withdraw</button>
       </div>
     </div>
@@ -276,7 +276,7 @@ input:focus{border-color:var(--gold)}
 
 <nav class="nav">
   <button class="active" onclick="tab('v-home',0)"><span>⌂</span>Home</button>
-  <button onclick="tab('v-dep',1)"><span>↓</span>Deposit</button>
+  <button onclick="tab('v-dep',1)"><span>↓</span>Star</button>
   <button onclick="tab('v-with',2)"><span>↑</span>Withdraw</button>
   <button onclick="tab('v-hist',3)"><span>≡</span>History</button>
 </nav>
@@ -625,7 +625,8 @@ function render() {
 
   const aDiv = document.getElementById('act-list'), now = Date.now();
   if (!st.act.length) {
-    aDiv.innerHTML = '<p style="font-size:12px;color:var(--mut)">No active plans yet. Contact Telegram to deposit or click "Activate with Code".</p>';
+            aDiv.innerHTML = '<p style="font-size:12px; color:var(--mut); text-align:center; padding:12px 0;">No active plans yet. Tap <strong style="color:#fff;">How to Use</strong> to learn how to get started.</p>';
+
   } else {
     aDiv.innerHTML = '';
     st.act.forEach(x => {

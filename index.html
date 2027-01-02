@@ -168,14 +168,46 @@ input:focus{border-color:var(--gold)}
 
 <div class="container">
   <div id="v-home" class="view active">
-    <div class="hero">
+       <div class="hero">
       <div class="bal-lbl"><span>Available Balance (<span id="user-display" style="color:#fff">Investor</span>)</span><span style="color:var(--gold)">🎄 BEP20</span></div>
       <div class="bal-num">$<span id="bal">0.00</span> <span>USDT</span></div>
-      <div class="stats">
-        <div><small>Total Earnings</small><strong id="earned">$0.00</strong></div>
-        <svg width="100%" height="28" viewBox="0 0 120 28" fill="none" style="margin-top:6px; display:block;"><defs><linearGradient id="g-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00e676" stop-opacity="0.35"/><stop offset="100%" stop-color="#00e676" stop-opacity="0"/></linearGradient></defs><path d="M0 24 C 15 24, 20 16, 35 18 C 50 20, 55 10, 75 12 C 95 14, 100 4, 116 4 L 116 28 L 0 28 Z" fill="url(#g-spark)"/><path d="M0 24 C 15 24, 20 16, 35 18 C 50 20, 55 10, 75 12 C 95 14, 100 4, 116 4" stroke="#00e676" stroke-width="2" stroke-linecap="round"/><circle cx="116" cy="4" r="2.5" fill="#00e676"/><circle cx="116" cy="4" r="5" fill="#00e676" fill-opacity="0.3"/></svg>
+      <div class="stats" style="align-items:center">
+        <div>
+          <small>Total Earnings</small>
+          <strong id="earned" style="font-size:18px">$0.00</strong>
+          <div style="margin-top:8px">
+            <small style="display:inline">Active Plans: </small>
+            <strong id="acount" style="color:#fff;font-size:13px">0</strong>
+          </div>
         </div>
-        <div><small>Active Plans</small><strong id="acount" style="color:#fff">0</strong></div>
+
+        <!-- مخطط أرباح احترافي -->
+        <div style="background:rgba(14,203,129,0.04);border:1px solid rgba(14,203,129,0.2);border-radius:12px;padding:8px 10px">
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--mut);margin-bottom:4px">
+            <span>ROI Trend</span>
+            <span style="color:#00e676;font-weight:700">+12.4% ↗</span>
+          </div>
+          <svg viewBox="0 0 140 42" style="width:100%;height:38px;overflow:visible;display:block">
+            <defs>
+              <linearGradient id="g-spark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00e676" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#00e676" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="14" x2="140" y2="14" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2,2"/>
+            <line x1="0" y1="28" x2="140" y2="28" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2,2"/>
+            <path d="M 2,36 L 28,31 L 55,33 L 85,20 L 112,17 L 138,5 L 138,42 L 2,42 Z" fill="url(#g-spark)"/>
+            <polyline fill="none" stroke="#00e676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="2,36 28,31 55,33 85,20 112,17 138,5"/>
+            <circle cx="55" cy="33" r="2.2" fill="#0d0709" stroke="#00e676" stroke-width="1.5"/>
+            <circle cx="85" cy="20" r="2.2" fill="#0d0709" stroke="#00e676" stroke-width="1.5"/>
+            <circle cx="112" cy="17" r="2.2" fill="#0d0709" stroke="#00e676" stroke-width="1.5"/>
+            <circle cx="138" cy="5" r="3" fill="#00e676"/>
+            <circle cx="138" cy="5" r="6" fill="#00e676" fill-opacity="0.25"/>
+          </svg>
+        </div>
+      </div>
+
+ 
       
       <div class="grid2">
         <button class="btn btn-g" onclick="tab('v-dep',1)">+ How to use</button>
@@ -203,7 +235,8 @@ input:focus{border-color:var(--gold)}
             </div>
         </div>
 
-        <div class="w-copy" id="ref-link" style="text-align:center;">https://github.io</div>
+        <div id="ref-link" style="background:#0d0709;border:1px solid rgba(245,197,66,0.3);border-radius:10px;padding:10px 12px;font-size:12px;color:#e0d6d9;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px;text-align:center">https://glora-shop-hue.github.io/...</div>
+
         <div class="grid2" style="margin-top:8px;">
             <button type="button" class="btn btn-d" style="padding:10px;" onclick="copyRef()">Copy Link</button>
             <button type="button" class="btn btn-s" style="padding:10px;" onclick="if(navigator.share){navigator.share({title:'Volta PRO',text:'Join Volta PRO and start earning! Use my invite link:',url:document.getElementById('ref-link').innerText.trim()})}else{copyRef()}">Share Invite Link</button>

@@ -7,7 +7,8 @@
 <style>
 :root{--bg:#0d0709;--card:#180d11;--elev:#241319;--gold:#f5c542;--xmas-red:#d32f2f;--xmas-dark:#8e0000;--green:#0ecb81;--red:#ff4d6d;--txt:#f8f9fa;--mut:#a3959a;--brd:#381c24}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#2b0912 0%,var(--bg) 70%);color:var(--txt);padding-bottom:80px;min-height:100vh}
+body{margin:0;background:radial-gradient(circle at top,#2a1014,#0d0709 60%);color:#f8f5f2;min-height:100vh;padding-bottom:85px;overflow-x:hidden}
+
 .xmas-garland{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#d32f2f,#ffd700,#0ecb81,#ffd700,#d32f2f);background-size:200% 100%;animation:garlandMove 4s linear infinite;z-index:100000;box-shadow:0 2px 12px rgba(245,197,66,.5)}
 @keyframes garlandMove{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 .snow-dot{position:fixed;top:-10px;background:#fff;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.8);pointer-events:none;z-index:99998;animation:snowDrop linear infinite}

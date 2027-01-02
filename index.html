@@ -1101,7 +1101,8 @@ body {
     if (currentText.includes('github.io')) {
       refBox.dataset.realUrl = currentText;
       const refCode = currentText.split('?ref=')[1] || 'VIP';
-            refBox.textContent = 'https://volta-pro.io' + refCode;
+                    refBox.textContent = 'https://volta-pro.io' + '/' + refCode;
+
 
     }
   }

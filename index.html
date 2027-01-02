@@ -433,6 +433,11 @@ function openModal(id) { document.getElementById(id).style.display = 'flex'; }
 function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
 function checkOnboarding() {
+   const refFromUrl = new URLSearchParams(window.location.search).get('ref');
+  if (refFromUrl && !st.inviter) {
+    st.inviter = refFromUrl.trim().toUpperCase();
+  }
+
   if (!st.waDone) {
     if (st.fullName) document.getElementById('onb-name').value = st.fullName;
     openModal('wa-onboarding');
@@ -596,6 +601,8 @@ function redeemActivationCode() {
 
   logTx('Activated: ' + p.name, '$' + p.price.toFixed(2), 'in');
   window.save();
+   if (typeof window.creditInviter === 'function') window.creditInviter();
+
   document.getElementById('act-code-input').value = '';
   closeModal('code-modal');
   msg('Plan ' + p.name + ' activated successfully!');
@@ -715,7 +722,9 @@ render();
  
   const { initializeApp } = await import(cdn + "firebase-app.js");
   const { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } = await import(cdn + "firebase-auth.js");
-  const { getFirestore, doc, getDoc, setDoc } = await import(cdn + "firebase-firestore.js");
+  const { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, increment } = await import(cdn + "firebase-firestore.js");
+
+
 
   const firebaseConfig = {
     apiKey: "AIzaSyAmh5J5clS2EUMyJ-OCzcdZ2fGErtmU-zc",
@@ -749,6 +758,8 @@ render();
         const snap = await getDoc(doc(db, "users", user.uid));
         if (snap.exists()) {
           st = Object.assign(st, snap.data());
+                 if (typeof syncUserRefData === 'function') syncUserRefData();
+
         } else {
           st.fullName = user.displayName || '';
           st.email = user.email;
@@ -762,6 +773,39 @@ render();
       }
     }
   });
+  function syncUserRefData() {
+    let myRef = st.myRefCode || localStorage.getItem('volta_ref_code');
+    if (!myRef) myRef = 'VLT' + Math.floor(1000 + Math.random() * 9000);
+    st.myRefCode = myRef;
+    localStorage.setItem('volta_ref_code', myRef);
+    if (typeof window.updateInviteTarget === 'function') {
+      window.updateInviteTarget(st.inviteCount || 0);
+    }
+  }
+  setTimeout(syncUserRefData, 1000);
+
+  window.creditInviter = async function() {
+    if (!st.inviter || st.inviterRewarded) return;
+    const inviterCode = st.inviter.trim().toUpperCase();
+    try {
+      const q = query(collection(db, "users"), where("myRefCode", "==", inviterCode));
+      const snap = await getDocs(q);
+      if (!snap.empty) {
+        const invDoc = snap.docs[0];
+        const data = invDoc.data();
+        const newCount = (data.inviteCount || 0) + 1;
+        const updates = { inviteCount: increment(1) };
+        if (newCount === 5 && !data.bonus100Paid) {
+          updates.bal = increment(100);
+          updates.earned = increment(100);
+          updates.bonus100Paid = true;
+        }
+        await setDoc(doc(db, "users", invDoc.id), updates, { merge: true });
+        st.inviterRewarded = true;
+        window.save();
+      }
+    } catch (e) { console.error(e); }
+  };
 
   const oldSave = window.save;
   window.save = async () => {

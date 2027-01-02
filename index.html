@@ -181,11 +181,11 @@ input:focus{border-color:var(--gold)}
           </div>
         </div>
 
-        <!-- مخطط أرباح احترافي -->
+              <!-- مخطط أرباح احترافي ديناميكي -->
         <div style="background:rgba(14,203,129,0.04);border:1px solid rgba(14,203,129,0.2);border-radius:12px;padding:8px 10px">
           <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--mut);margin-bottom:4px">
             <span>ROI Trend</span>
-            <span style="color:#00e676;font-weight:700">+12.4% ↗</span>
+            <span id="roi-pct" style="color:#a3959a;font-weight:700">0.0% —</span>
           </div>
           <svg viewBox="0 0 140 42" style="width:100%;height:38px;overflow:visible;display:block">
             <defs>
@@ -196,15 +196,14 @@ input:focus{border-color:var(--gold)}
             </defs>
             <line x1="0" y1="14" x2="140" y2="14" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2,2"/>
             <line x1="0" y1="28" x2="140" y2="28" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2,2"/>
-            <path d="M 2,36 L 28,31 L 55,33 L 85,20 L 112,17 L 138,5 L 138,42 L 2,42 Z" fill="url(#g-spark)"/>
-            <polyline fill="none" stroke="#00e676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="2,36 28,31 55,33 85,20 112,17 138,5"/>
-            <circle cx="55" cy="33" r="2.2" fill="#0d0709" stroke="#00e676" stroke-width="1.5"/>
-            <circle cx="85" cy="20" r="2.2" fill="#0d0709" stroke="#00e676" stroke-width="1.5"/>
-            <circle cx="112" cy="17" r="2.2" fill="#0d0709" stroke="#00e676" stroke-width="1.5"/>
-            <circle cx="138" cy="5" r="3" fill="#00e676"/>
-            <circle cx="138" cy="5" r="6" fill="#00e676" fill-opacity="0.25"/>
+            <path id="roi-area" d="M 2,36 L 138,36 L 138,42 L 2,42 Z" fill="url(#g-spark)"/>
+            <polyline id="roi-line" fill="none" stroke="#00e676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="2,36 28,36 55,36 85,36 112,36 138,36"/>
+            <circle id="roi-dot" cx="138" cy="36" r="3" fill="#00e676"/>
+            <circle id="roi-glow" cx="138" cy="36" r="6" fill="#00e676" fill-opacity="0.25"/>
           </svg>
         </div>
+ 
+        
       </div>
 
  
@@ -1004,6 +1003,61 @@ body {
   </svg>
 </a>
 
+<script>
+(function() {
+  function syncProfitChart() {
+    const earnEl = document.getElementById('earned');
+    const balEl = document.getElementById('bal');
+    const pctEl = document.getElementById('roi-pct');
+    const lineEl = document.getElementById('roi-line');
+    const areaEl = document.getElementById('roi-area');
+    const dotEl = document.getElementById('roi-dot');
+    const glowEl = document.getElementById('roi-glow');
+
+    if (!earnEl || !lineEl) return;
+
+    const earned = parseFloat(earnEl.textContent.replace(/[^0-9.-]/g, '')) || 0;
+    const balance = balEl ? (parseFloat(balEl.textContent.replace(/[^0-9.-]/g, '')) || 0) : 0;
+
+    if (earned <= 0) {
+      // حالة الصفر: خط مستقر أفقي
+      pctEl.textContent = '0.0% —';
+      pctEl.style.color = '#a3959a';
+      lineEl.setAttribute('points', '2,36 28,36 55,36 85,36 112,36 138,36');
+      areaEl.setAttribute('d', 'M 2,36 L 138,36 L 138,42 L 2,42 Z');
+      dotEl.setAttribute('cy', '36');
+      glowEl.setAttribute('cy', '36');
+    } else {
+      // حالة وجود أرباح: حساب النسبة ورفع المنحنى تدريجياً
+      const base = balance > earned ? (balance - earned) : (balance || 100);
+      const pct = Math.min(999, ((earned / base) * 100)).toFixed(1);
+      pctEl.textContent = `+${pct}% ↗`;
+      pctEl.style.color = '#00e676';
+
+      // حساب ارتفاع نهاية المنحنى بناءً على الأرباح (من 32 إلى 5)
+      const lift = Math.min(28, Math.max(8, Math.log10(earned + 1) * 14));
+      const yEnd = Math.round(36 - lift);
+      const yMid1 = Math.round(36 - lift * 0.25);
+      const yMid2 = Math.round(36 - lift * 0.55);
+      const yMid3 = Math.round(36 - lift * 0.72);
+
+      lineEl.setAttribute('points', `2,36 28,${yMid1} 55,${yMid1 + 2} 85,${yMid2} 112,${yMid3} 138,${yEnd}`);
+      areaEl.setAttribute('d', `M 2,36 L 28,${yMid1} L 55,${yMid1 + 2} L 85,${yMid2} L 112,${yMid3} L 138,${yEnd} L 138,42 L 2,42 Z`);
+      dotEl.setAttribute('cy', yEnd);
+      glowEl.setAttribute('cy', yEnd);
+    }
+  }
+
+  // مراقبة أي تغيير يحدث في رقم Total Earnings تلقائياً
+  window.addEventListener('DOMContentLoaded', () => {
+    syncProfitChart();
+    const earnNode = document.getElementById('earned');
+    if (earnNode) {
+      new MutationObserver(syncProfitChart).observe(earnNode, { childList: true, characterData: true, subtree: true });
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -148,6 +148,12 @@ input:focus{border-color:var(--gold)}
 </header>
 <div class="ticker"><div class="ticker-text">✨ VOLTA — Your smart platform for capital growth. Stable returns, complete security, and professional financial management.
 </div></div>
+<div class="crypto-ticker">
+  <span>BTC: <b>$96,420</b></span>
+  <span>ETH: <b>$3,410</b></span>
+  <span>BNB: <b>$685</b></span>
+  <span>USDT: <b>$1.00</b></span>
+</div>
 
 <div class="container">
   <div id="v-home" class="view active">
@@ -156,8 +162,10 @@ input:focus{border-color:var(--gold)}
       <div class="bal-num">$<span id="bal">0.00</span> <span>USDT</span></div>
       <div class="stats">
         <div><small>Total Earnings</small><strong id="earned">$0.00</strong></div>
+        <svg width="100%" height="28" viewBox="0 0 120 28" fill="none" style="margin-top:6px; display:block;"><defs><linearGradient id="g-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00e676" stop-opacity="0.35"/><stop offset="100%" stop-color="#00e676" stop-opacity="0"/></linearGradient></defs><path d="M0 24 C 15 24, 20 16, 35 18 C 50 20, 55 10, 75 12 C 95 14, 100 4, 116 4 L 116 28 L 0 28 Z" fill="url(#g-spark)"/><path d="M0 24 C 15 24, 20 16, 35 18 C 50 20, 55 10, 75 12 C 95 14, 100 4, 116 4" stroke="#00e676" stroke-width="2" stroke-linecap="round"/><circle cx="116" cy="4" r="2.5" fill="#00e676"/><circle cx="116" cy="4" r="5" fill="#00e676" fill-opacity="0.3"/></svg>
+        </div>
         <div><small>Active Plans</small><strong id="acount" style="color:#fff">0</strong></div>
-      </div>
+      
       <div class="grid2">
         <button class="btn btn-g" onclick="tab('v-dep',1)">+ How to use</button>
         <button class="btn btn-d" onclick="tab('v-with',2)">Withdraw</button>
@@ -863,5 +871,95 @@ setTimeout(updateRefLink, 600);
 
 
 </script>
+  <style>
+/* 1. تحسين الخلفية وإزالة النقاط العشوائية */
+body {
+  background: radial-gradient(circle at top right, #1e1215, #0d0809) !important;
+  background-image: none !important;
+}
+
+/* 2. تنسيق رابط الإحالة في سطر واحد نظيف */
+#ref-link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  padding: 12px 15px;
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+/* 3. شريط أسعار العملات الحية */
+.crypto-ticker {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 10px;
+  font-size: 11px;
+  color: #ccc;
+}
+.crypto-ticker span b { color: #00e676; }
+
+/* 4. شارات الثقة والأمان في الأسفل */
+.trust-badges {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px 10px 80px;
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+}
+.trust-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 5. زر الدعم الفني العائم */
+.floating-support {
+  position: fixed;
+  bottom: 75px;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #00c853, #009624);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+  color: white;
+  text-decoration: none;
+  z-index: 999;
+}
+</style>
+
+<!-- شارات الثقة -->
+<div class="trust-badges">
+  <div class="trust-badge-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>256-Bit SSL</span>
+  </div>
+  <div class="trust-badge-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffb300" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>Audited Contract</span>
+  </div>
+</div>
+
+<!-- زر الدعم الفني العائم -->
+<a href="https://t.me/apoode2000" target="_blank" class="floating-support" aria-label="Telegram Support">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+  </svg>
+</a>
+
+
 </body>
 </html>

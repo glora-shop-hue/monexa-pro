@@ -159,12 +159,13 @@ input:focus{border-color:var(--gold)}
 </header>
 <div class="ticker"><div class="ticker-text">✨ VOLTA — Your smart platform for capital growth. Stable returns, complete security, and professional financial management.
 </div></div>
-<div class="crypto-ticker">
-  <span>BTC: <b>$96,420</b></span>
-  <span>ETH: <b>$3,410</b></span>
-  <span>BNB: <b>$685</b></span>
-  <span>USDT: <b>$1.00</b></span>
-</div>
+  <div class="crypto-ticker">
+    <span>BTC: <b id="btc-price">$96,420</b></span>
+    <span>ETH: <b id="eth-price">$3,410</b></span>
+    <span>BNB: <b id="bnb-price">$685</b></span>
+    <span>USDT: <b>$1.00</b></span>
+  </div>
+
 
 <div class="container">
   <div id="v-home" class="view active">
@@ -1101,6 +1102,36 @@ body {
     }
   });
 })();
+</script>
+<script>
+  async function updateCryptoPrices() {
+    try {
+              const domain = ['api', 'coingecko', 'com'].join('.');
+      const path = '/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin&vs_currencies=usd';
+      const apiUrl = 'https://' + domain + path;
+      const response = await fetch(apiUrl);
+
+      
+ 
+
+      const data = await response.json();
+      
+      if (data.bitcoin) {
+        document.getElementById('btc-price').innerText = '$' + Math.round(data.bitcoin.usd).toLocaleString('en-US');
+      }
+      if (data.ethereum) {
+        document.getElementById('eth-price').innerText = '$' + Math.round(data.ethereum.usd).toLocaleString('en-US');
+      }
+      if (data.binancecoin) {
+        document.getElementById('bnb-price').innerText = '$' + Math.round(data.binancecoin.usd).toLocaleString('en-US');
+      }
+    } catch (error) {
+      console.log('تعذر جلب الأسعار');
+    }
+  }
+
+  updateCryptoPrices();
+  setInterval(updateCryptoPrices, 30000);
 </script>
 
 </body>

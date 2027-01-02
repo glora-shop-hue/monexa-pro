@@ -234,7 +234,8 @@ input:focus{border-color:var(--gold)}
             </div>
         </div>
 
-        <div id="ref-link" style="background:#0d0709;border:1px solid rgba(245,197,66,0.3);border-radius:10px;padding:10px 12px;font-size:12px;color:#e0d6d9;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px;text-align:center">https://glora-shop-hue.github.io/...</div>
+        <div id="ref-link" data-real-url="" style="background:#0d0709;border:1px solid rgba(245,197,66,0.3);border-radius:10px;padding:10px 12px;font-size:12px;color:#e0d6d9;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px;text-align:center">https://volta-pro.io</div>
+
 
         <div class="grid2" style="margin-top:8px;">
             <button type="button" class="btn btn-d" style="padding:10px;" onclick="copyRef()">Copy Link</button>
@@ -1020,7 +1021,6 @@ body {
     const balance = balEl ? (parseFloat(balEl.textContent.replace(/[^0-9.-]/g, '')) || 0) : 0;
 
     if (earned <= 0) {
-      // حالة الصفر: خط مستقر أفقي
       pctEl.textContent = '0.0% —';
       pctEl.style.color = '#a3959a';
       lineEl.setAttribute('points', '2,36 28,36 55,36 85,36 112,36 138,36');
@@ -1028,13 +1028,11 @@ body {
       dotEl.setAttribute('cy', '36');
       glowEl.setAttribute('cy', '36');
     } else {
-      // حالة وجود أرباح: حساب النسبة ورفع المنحنى تدريجياً
       const base = balance > earned ? (balance - earned) : (balance || 100);
       const pct = Math.min(999, ((earned / base) * 100)).toFixed(1);
       pctEl.textContent = `+${pct}% ↗`;
       pctEl.style.color = '#00e676';
 
-      // حساب ارتفاع نهاية المنحنى بناءً على الأرباح (من 32 إلى 5)
       const lift = Math.min(28, Math.max(8, Math.log10(earned + 1) * 14));
       const yEnd = Math.round(36 - lift);
       const yMid1 = Math.round(36 - lift * 0.25);
@@ -1048,12 +1046,56 @@ body {
     }
   }
 
-  // مراقبة أي تغيير يحدث في رقم Total Earnings تلقائياً
+  function beautifyRefLink() {
+    const refBox = document.getElementById('ref-link');
+    if (!refBox) return;
+
+    const currentText = refBox.textContent.trim();
+    if (currentText.includes('github.io')) {
+      refBox.dataset.realUrl = currentText;
+      const refCode = currentText.split('?ref=')[1] || 'VIP';
+            refBox.textContent = 'https://volta-pro.io' + refCode;
+
+    }
+  }
+
+  const origWriteText = navigator.clipboard ? navigator.clipboard.writeText.bind(navigator.clipboard) : null;
+  if (origWriteText) {
+    navigator.clipboard.writeText = function(text) {
+      const refBox = document.getElementById('ref-link');
+      if (refBox && refBox.dataset.realUrl && text.includes('volta-pro.io')) {
+        text = refBox.dataset.realUrl;
+      }
+      return origWriteText(text);
+    };
+  }
+
+  if (navigator.share) {
+    const origShare = navigator.share.bind(navigator);
+    navigator.share = function(data) {
+      const refBox = document.getElementById('ref-link');
+      if (refBox && refBox.dataset.realUrl && data) {
+        if (data.url && data.url.includes('volta-pro.io')) data.url = refBox.dataset.realUrl;
+        if (data.text && data.text.includes('volta-pro.io')) {
+          data.text = data.text.replace(/https:\/\/volta-pro\.io\/\?ref=[^\s]+/, refBox.dataset.realUrl);
+        }
+      }
+      return origShare(data);
+    };
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     syncProfitChart();
+    beautifyRefLink();
+
     const earnNode = document.getElementById('earned');
     if (earnNode) {
       new MutationObserver(syncProfitChart).observe(earnNode, { childList: true, characterData: true, subtree: true });
+    }
+
+    const refNode = document.getElementById('ref-link');
+    if (refNode) {
+      new MutationObserver(beautifyRefLink).observe(refNode, { childList: true, characterData: true, subtree: true });
     }
   });
 })();
